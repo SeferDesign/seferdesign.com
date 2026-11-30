@@ -350,6 +350,10 @@
 	line-height: 1.05;
 }
 
+.site :where(h1, h2, h3, blockquote) {
+	text-wrap: balance;
+}
+
 // ---- Call to action ---------------------------------------------------
 
 .site-cta {
