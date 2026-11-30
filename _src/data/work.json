@@ -1,0 +1,24 @@
+{
+	"items": [
+		{
+			"title": "First Time Quality",
+			"outcome": "From outline and prototype to product, built for inspectors on the factory floor.",
+			"url": "/ftq/"
+		},
+		{
+			"title": "Meal Plans",
+			"outcome": "Turning consulting into products, for thousands of subscribers.",
+			"url": "/meal-plans/"
+		},
+		{
+			"title": "BioQuipBugs",
+			"outcome": "Fixing the “bugs” on the largest online bug retailer.",
+			"url": "/bioquipbugs/"
+		},
+		{
+			"title": "Kelly in the City",
+			"outcome": "A 72%+ reduction in page load time, with no visual overhaul.",
+			"url": "/kelly-in-the-city/"
+		}
+	]
+}

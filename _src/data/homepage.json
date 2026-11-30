@@ -1,0 +1,21 @@
+{
+	"work": {
+		"heading": "Don't take our word for it.",
+		"linkLabel": "All case studies"
+	},
+	"philosophy": {
+		"heading": "The tools change. The principles don't.",
+		"text": "Every day some new technology claims to be the next best thing. We stay curious, and we stay focused on what actually works.",
+		"linkLabel": "Read our philosophy"
+	},
+	"testimonial": {
+		"quote": "Rob's attitude was always ‘I will find a way.’ No request of mine went unattended.",
+		"name": "Royce Cumming",
+		"role": "Owner, BioQuipBugs"
+	},
+	"cta": {
+		"heading": "Have a project in mind?",
+		"text": "We're excited to hear what challenges you'll throw at us next.",
+		"buttonLabel": "Get in touch"
+	}
+}

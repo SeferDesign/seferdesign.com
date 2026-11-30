@@ -1,0 +1,23 @@
+<header class="site-header">
+	<a class="site-header__logo" href="/" title="{{ site.title }}">
+		<svg class="site-logo" role="img" aria-label="{{ site.title }}">
+			<use xlink:href="#logo"></use>
+		</svg>
+	</a>
+	<button class="site-menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+		<svg class="site-menu-toggle__open" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 7h16M3 15h16"></path></svg>
+		<svg class="site-menu-toggle__close" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18"></path></svg>
+	</button>
+	<nav class="site-nav" id="site-nav" aria-label="Main">
+		<ul>
+			<li{% if page.url == '/' %} aria-current="page"{% endif %}><a href="/">Home</a></li>
+			<li{% if page.url == '/philosophy/' %} aria-current="page"{% endif %}><a href="/philosophy/">Philosophy</a></li>
+			<li{% if page.url == '/case-studies/' or tags contains 'caseStudy' %} aria-current="page"{% endif %}><a href="/case-studies/">Case Studies</a></li>
+			<li{% if page.url == '/contact/' %} aria-current="page"{% endif %}><a href="/contact/">Contact</a></li>
+		</ul>
+		<div class="site-nav__extra">
+			{% include '_partials/button', href: '/contact/', label: 'Get in touch' %}
+			<p>&copy; {{ 'now' | date: '%Y' }} {{ site.company_name }}</p>
+		</div>
+	</nav>
+</header>

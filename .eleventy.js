@@ -34,7 +34,7 @@ async function imageFigureShortcode(src, alt, klass = '', loading = 'lazy', size
 		<div${divClassAttr}>
 			${await imageShortcode(src, alt, imageKlass, loading, sizes, caption)}
 		</div>
-		<figcaption>${caption}</figcaption>
+		${caption ? `<figcaption>${caption}</figcaption>` : ''}
 	</figure>`;
 }
 

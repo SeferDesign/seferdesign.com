@@ -1,86 +1,132 @@
-@use "variables";
 @use "mixins";
+@use "variables";
 
-.case-studies-list {
+// Case Studies index and the individual case study pages.
 
-	--case-studies-list-gap: 1rem;
+// ---- Index ------------------------------------------------------------
 
-	display: flex;
-	flex-flow: row wrap;
-	justify-content: flex-start;
-	align-items: stretch;
-	gap: var(--case-studies-list-gap);
+.page-head {
 
-	& > * {
+	@include mixins.inner;
+	padding-block: 3.5rem 3rem;
 
-		flex-basis: 100%;
-		text-decoration: none;
-
-		@include mixins.mq('desktop') {
-			flex-basis: calc((100% - var(--case-studies-list-gap)) / 2);
-		}
-
+	@include mixins.mq('desktop') {
+		padding-block: 6rem 4.5rem;
 	}
 
-	&__item {
+	h1 {
+		font-size: clamp(3rem, 8.2vw, 5.25rem);
+		font-weight: variables.$font-weight-bold;
+		letter-spacing: -0.035em;
+		line-height: 1.02;
+	}
 
-		position: relative;
-		color: var(--color-text);
-		background: var(--color-background-alt-2);
-		border-radius: 1rem;;
+	p {
+		margin-top: 1.75rem;
+		max-width: 42.5rem;
+		color: var(--site-ink-muted);
+		font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+		line-height: 1.5;
 
-		&-content {
-
-			z-index: 3;
-			position: relative;
-			padding: var(--site-gap);
-			display: flex;
-			flex-flow: row wrap;
-			align-content: center;
-			justify-content: flex-start;
-			align-items: center;
-			gap: 0.75em;
-			font-size: 0.75rem;
-
-			& > * {
-				flex-basis: 100%;
-			}
-
+		@include mixins.mq('desktop') {
+			margin-top: 2rem;
 		}
-
-		&-title {
-
-			font-size: 2em;
-
-			.arrow {
-
-				display: inline-block;
-				vertical-align: baseline;
-				font-size: 0.75em;
-				user-select: none;
-
-				svg {
-					display: block;
-					font-size: 0.75em;
-					width: 1em;
-					height: 1em;
-					color: var(--color-text-alt);
-				}
-
-			}
-
-		}
-
-		&-description {
-			font-size: 1.5em;
-			font-weight: 400;
-		}
-
 	}
 
 }
 
-article.case-study-cta {
-	margin: var(--site-gap);
-	font-size: 2rem;
+.work-section {
+
+	@include mixins.inner;
+	padding-bottom: 4rem;
+
+	@include mixins.mq('desktop') {
+		padding-bottom: 6.5rem;
+	}
+
+
+}
+
+// ---- Case study -------------------------------------------------------
+
+.case-study {
+
+	padding-bottom: 4rem;
+
+	@include mixins.mq('desktop') {
+		padding-bottom: 7rem;
+	}
+
+	&__head {
+
+		@include mixins.inner;
+		padding-block: 2.5rem 3rem;
+
+		@include mixins.mq('desktop') {
+			padding-block: 3.5rem 4.5rem;
+		}
+
+		h1 {
+			margin-top: 2.5rem;
+			font-size: clamp(3rem, 8.2vw, 5.25rem);
+			font-weight: variables.$font-weight-bold;
+			letter-spacing: -0.035em;
+			line-height: 1.02;
+
+			@include mixins.mq('desktop') {
+				margin-top: 3rem;
+			}
+		}
+
+	}
+
+	&__back {
+		color: var(--site-ink-muted);
+		font-size: 0.9375rem;
+		text-decoration: none;
+
+		&:hover {
+			color: var(--site-ink);
+		}
+	}
+
+	&__lead {
+		margin-top: 1.5rem;
+		color: var(--site-ink-muted);
+		font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+		line-height: 1.45;
+	}
+
+	&__hero {
+
+		@include mixins.inner;
+		margin-top: 0;
+
+		& > div {
+			height: 18rem;
+			overflow: hidden;
+			background: var(--site-panel);
+			border-radius: var(--site-radius);
+
+			@include mixins.mq('desktop') {
+				height: 35rem;
+			}
+		}
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: top center;
+		}
+
+		figcaption {
+			margin-top: 0.75rem;
+			color: var(--site-ink-muted);
+			font-size: 0.875rem;
+		}
+
+	}
+
 }

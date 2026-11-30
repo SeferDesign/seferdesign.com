@@ -45,3 +45,9 @@
 	$string: '%23' + $string;
 	@return $string;
 }
+
+// Centered page column: the site gutter on both sides, up to --site-width.
+@mixin inner {
+	width: min(calc(100% - 2 * var(--site-gutter)), var(--site-width));
+	margin-inline: auto;
+}

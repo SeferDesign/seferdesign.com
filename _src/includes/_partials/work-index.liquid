@@ -1,0 +1,5 @@
+<ol class="work-index">
+	{% for item in items %}
+	<li>{% include '_partials/work-row', item: item %}</li>
+	{% endfor %}
+</ol>

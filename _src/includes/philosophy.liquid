@@ -1,0 +1,25 @@
+---
+layout: default
+customPage: true
+---
+<section class="page-hero">
+	<h1>{{ heading }}</h1>
+	<div class="philosophy-intro">
+		{{ content }}
+	</div>
+</section>
+
+<section class="philosophy-principles" aria-label="Our principles">
+	<ul>
+		{% for principle in principles %}
+		<li>
+			<h2>{{ principle.title }}</h2>
+			<p>{{ principle.text }}</p>
+		</li>
+		{% endfor %}
+	</ul>
+	<p class="philosophy-more"><a href="/case-studies/">{{ caseStudiesLabel }} &rarr;</a></p>
+	<p class="philosophy-signoff"><strong>&mdash; {{ signoff.name }}</strong><br>{{ signoff.company }}</p>
+</section>
+
+{% include '_partials/cta-band', heading: cta.heading, text: cta.text, label: cta.label %}

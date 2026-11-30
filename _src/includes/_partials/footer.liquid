@@ -1,0 +1,14 @@
+<footer class="site-footer">
+	<a class="site-footer__logo" href="/" title="{{ site.title }}">
+		<svg class="site-logo site-logo--small" role="img" aria-label="{{ site.title }}">
+			<use xlink:href="#logo"></use>
+		</svg>
+	</a>
+	<ul class="site-footer__links">
+		<li><a href="/philosophy/">Philosophy</a></li>
+		<li><a href="/case-studies/">Case Studies</a></li>
+		<li><a href="/contact/">Contact</a></li>
+		{% unless hidePrivacyLink %}<li><a href="/privacy-policy/">Privacy</a></li>{% endunless %}
+	</ul>
+	<p class="site-footer__legal">&copy; {{ 'now' | date: '%Y' }} {{ site.company_name }}</p>
+</footer>

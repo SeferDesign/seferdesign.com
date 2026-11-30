@@ -1,21 +1,17 @@
 ---
 layout: default
 title: 'Case Studies'
-bodyClasses: 'case-studies vertically-center'
+customPage: true
 sitemap:
   priority: '0.8'
 ---
+<section class="page-head">
+	<h1>Don't take our word for it.</h1>
+	<p>See our work. Hear from our clients.</p>
+</section>
 
-<div class="case-studies-list">
-	{% for post in collections.caseStudy %}
-	<a href="{{ post.data.page.url }}" class="case-studies-list__item">
-		<div class="case-studies-list__item-content">
-			<div class="case-studies-list__item-title">{{ post.data.title }} <span class="arrow"><svg class="arrow-right-long" role="symbol"><use xlink:href="#arrow-right-long"></use>
-		</svg></span></div>
-			{% if post.data.description not empty %}
-			<div class="case-studies-list__item-description">{{ post.data.description }}</div>
-			{% endif %}
-		</div>
-	</a>
-	{% endfor %}
-</div>
+<section class="work-section">
+	{% include '_partials/work-index', items: work.items %}
+</section>
+
+{% include '_partials/cta-band', heading: 'Interested in similar work?', text: 'We value your time and look forward to learning about your business.', label: 'Get in touch' %}

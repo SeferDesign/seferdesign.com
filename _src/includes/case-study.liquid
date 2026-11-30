@@ -1,0 +1,26 @@
+---
+layout: default
+customPage: true
+---
+<article class="case-study">
+
+	<header class="case-study__head">
+		<a class="case-study__back" href="/case-studies/">&larr; All case studies</a>
+		<h1>{{ title }}</h1>
+		{% if description %}<p class="case-study__lead">{{ description | append: '.' }}</p>{% endif %}
+	</header>
+
+	{% if featuredImage %}
+	<figure class="case-study__hero">
+		<div>{% image featuredImage, featuredImageAlt, 'case-study__hero-image', 'eager', '(min-width: 70rem) 70rem, 100vw' %}</div>
+		{% if featuredCaption %}<figcaption>{{ featuredCaption }}</figcaption>{% endif %}
+	</figure>
+	{% endif %}
+
+	<div class="article-body">
+		{{ content }}
+	</div>
+
+</article>
+
+{% include '_partials/cta-band', heading: 'Interested in similar work?', text: 'We value your time and look forward to learning about your business.', label: 'Get in touch' %}

@@ -1,0 +1,95 @@
+@use "mixins";
+@use "variables";
+
+// Generic content pages (Privacy Policy): a title and a
+// reading column of plain markdown.
+
+.page {
+
+	@include mixins.inner;
+	padding-block: 3.5rem 5rem;
+
+	@include mixins.mq('desktop') {
+		padding-block: 6rem 7rem;
+	}
+
+	h1 {
+		font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+		font-weight: variables.$font-weight-bold;
+		letter-spacing: -0.035em;
+		line-height: 1.05;
+	}
+
+}
+
+.prose {
+
+	max-width: 45rem;
+	margin-top: 2.5rem;
+
+	@include mixins.mq('desktop') {
+		margin-top: 3.5rem;
+	}
+
+	p,
+	li {
+		font-size: 1.1875rem;
+		line-height: 1.7;
+	}
+
+	p,
+	ul,
+	ol,
+	figure,
+	div {
+
+		& + & {
+			margin-top: 1.5rem;
+		}
+
+	}
+
+	* + p,
+	* + ul,
+	* + ol,
+	* + figure,
+	* + div {
+		margin-top: 1.5rem;
+	}
+
+	ul,
+	ol {
+		padding-left: 1.5rem;
+	}
+
+	ol {
+		list-style: decimal;
+	}
+
+	ul {
+		list-style: disc;
+	}
+
+	li + li {
+		margin-top: 0.5rem;
+	}
+
+	a {
+		text-underline-offset: 4px;
+	}
+
+	figure {
+
+		margin-inline: 0;
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+			border-radius: var(--site-radius);
+		}
+
+	}
+
+
+}
