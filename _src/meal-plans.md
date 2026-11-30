@@ -1,7 +1,9 @@
 ---
 layout: case-study
 title: 'Meal Plans by Dr. Rachel Paul'
-description: 'Turning consulting into products'
+seoTitle: "Meal Plans: Custom Nutrition Platform Case Study"
+metaDescription: "How Sefer Design Co. built a custom meal planning platform for Dr. Rachel Paul, turning her consulting into a product with thousands of subscribers."
+description: "A custom meal planning platform for Dr. Rachel Paul, “The College Nutritionist,” that turned her consulting into a product with thousands of subscribers."
 tags:
   - caseStudy
 featuredImage: ./_src/images/case-studies/meal-plans-home-2024.jpg

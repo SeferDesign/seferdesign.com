@@ -1,7 +1,9 @@
 ---
 layout: case-study
 title: 'First Time Quality'
-description: 'From outline and prototype to product'
+seoTitle: "First Time Quality: Inspection Web App Case Study"
+metaDescription: "How Sefer Design Co. took TA Industrial Solutions from outline to prototype to product: a web app that lets factory inspectors log and analyze defects."
+description: "Working with TA Industrial Solutions, we took a factory-floor inspection tool from outline to prototype to a real product that inspectors use to log and analyze defects."
 tags:
   - caseStudy
 featuredImage: ./_src/images/case-studies/ftq-analyze.jpg

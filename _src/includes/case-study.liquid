@@ -7,7 +7,7 @@ customPage: true
 	<header class="case-study__head">
 		<a class="case-study__back" href="/case-studies/">&larr; All case studies</a>
 		<h1>{{ title }}</h1>
-		{% if description %}<p class="case-study__lead">{{ description | append: '.' }}</p>{% endif %}
+		{% if description %}<p class="case-study__lead">{{ description }}</p>{% endif %}
 	</header>
 
 	{% if featuredImage %}

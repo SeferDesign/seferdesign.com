@@ -1,6 +1,7 @@
 ---
 layout: default
 title: 'Privacy Policy'
+metaDescription: "Privacy policy for the apps and services of Sefer Design Company LLC: what information is collected, how it is used, and your choices."
 legal: true
 bodyClasses: 'legal'
 ---

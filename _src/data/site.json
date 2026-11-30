@@ -11,5 +11,12 @@
 			"width": "1200",
 			"height": "630"
 		}
-	}
+	},
+	"googleBusinessProfile": {
+		"cid": "8637573688099532953"
+	},
+	"sameAs": [
+		"https://www.linkedin.com/company/sefer-design",
+		"https://github.com/SeferDesign"
+	]
 }

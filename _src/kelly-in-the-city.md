@@ -1,7 +1,9 @@
 ---
 layout: case-study
 title: 'Kelly in the City'
-description: 'Improving user experience through speed'
+seoTitle: "Kelly in the City: 72% Faster Blog Case Study"
+metaDescription: "How Sefer Design Co. cut page load time by 72%+ on kellyinthecity.com by moving images to AWS and lazy loading them, without a dramatic redesign."
+description: "We cut page load time by 72%+ on kellyinthecity.com, a fashion blog with hundreds of thousands of monthly pageviews, without a dramatic redesign."
 tags:
   - caseStudy
 featuredImage: ./_src/images/case-studies/kellyinthecity-new.jpg

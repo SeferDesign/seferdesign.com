@@ -1,7 +1,9 @@
 ---
 layout: case-study
 title: 'BioQuipBugs'
-description: 'Fixing the "bugs"'
+seoTitle: "BioQuipBugs: E-commerce Redesign Case Study"
+metaDescription: "How Sefer Design Co. rebuilt BioQuipBugs, the largest online bug retailer: a new dark design and 17,000+ SKUs migrated with a custom transfer tool."
+description: "A complete redesign for BioQuipBugs, the largest online bug retailer, including a custom tool that moved 17,000+ SKUs onto the new site."
 tags:
   - caseStudy
 featuredImage: ./_src/images/case-studies/bqb-new-home.jpg
