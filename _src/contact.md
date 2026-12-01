@@ -9,7 +9,7 @@ options:
     value: 'hello@seferdesign.com'
     hint: 'Tell us what you have in mind.'
     url: 'mailto:hello@seferdesign.com'
-  - label: 'Introductory call'
+  - label: 'Prefer to chat?'
     value: 'Schedule a call'
     hint: 'Pick a time that works for you.'
     url: '/book/introductory-call/'
