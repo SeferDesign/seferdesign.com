@@ -1,8 +1,8 @@
 ---
 layout: 'contact'
 title: 'Contact'
-seoTitle: "Contact a Chicago Web Development Studio"
-metaDescription: "Get in touch with Sefer Design Co. in Chicago. Email us or schedule an introductory call about web applications, internal tools or fractional CTO support."
+seoTitle: "Contact a Chicago Software & Web Development Studio"
+metaDescription: "Email hello@seferdesign.com or book an introductory call with Sefer Design Co., a Chicago studio for fractional CTO, software, and web projects."
 heading: 'Interested? Get in touch.'
 options:
   - label: 'Email'

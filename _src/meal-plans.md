@@ -21,11 +21,11 @@ Rachel wanted to create a product that maintained the best parts of her old syst
 
 ## The approach
 
-Together, we brainstormed what eventually became the centerpiece of her product: a meal planning tool that she could broadcast to customers, and also enabled the customers themselves to create unique meal plans specific to their own needs and preferences.
+Together, we brainstormed what eventually became the centerpiece of her product: a meal planning tool that she could broadcast to customers and that also let customers create unique meal plans specific to their own needs and preferences.
 
-{% imageFigure './_src/images/case-studies/meal-plans-search-2024.jpg', 'Meal Plans - Search', 'ipad', 'lazy', '200', 'Custom search filters.' %}
+{% imageFigure './_src/images/case-studies/meal-plans-search-2024.jpg', 'Meal Plans - Search', 'ipad', 'lazy', '(min-width: 70rem) 45rem, (min-width: 48rem) 60vw, 100vw', 'Custom search filters.' %}
 
-Users can search by meal type, calories, dietary restrictions, food groups, and more. Weekly grocery lists and daily caloric intake are automatically compiled from included meals. If desired, they can even multiply portions for a given meal to account for a partner or expanded diet. Want to print an easy to read summary that can be taped to the fridge? That's in there, too.
+Users can search by meal type, calories, dietary restrictions, food groups, and more. Weekly grocery lists and daily caloric intake are automatically compiled from included meals. If desired, they can even multiply portions for a given meal to account for a partner or expanded diet. Want to print an easy-to-read summary that can be taped to the fridge? That's in there, too.
 
 <blockquote>
 	<q>Sefer Design Co. was absolutely fantastic! Rob thought of issues I never would have to make the experience positive and easy to use for subscribers. I can't recommend him enough!</q>

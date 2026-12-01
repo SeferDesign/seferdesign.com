@@ -17,13 +17,13 @@ TA Industrial Solutions specializes in maximizing production line efficiency for
 
 ## The goal
 
-Together, we set out to make a prototype product to fit the customer needs. The goal was to allow inspectors at the facilities to log new production items into the system, including meta data and imagery, and then analyze the logs to spot trends and areas for improvement.
+Together, we set out to make a prototype product to fit customers' needs. The goal was to allow inspectors at the facilities to log new production items into the system, including metadata and imagery, and then analyze the logs to spot trends and areas for improvement.
 
 ## The approach
 
 After a period of brainstorming, we compiled a list of requirements and set out to build. In order to minimize costs and enable the application to be used across an array of device types, we focused on building the initial system as a web application. This meant it could be accessed instantly from any smartphone or tablet without needing any setup. On the factory floor, speed and ease of use are paramount.
 
-{% imageFigure './_src/images/case-studies/ftq-entry.jpg', 'New Entry', 'ipad', 'lazy', '200', 'Inspectors can make new product entries from any smart phone or tablet.' %}
+{% imageFigure './_src/images/case-studies/ftq-entry.jpg', 'New Entry', 'ipad', 'lazy', '(min-width: 70rem) 45rem, (min-width: 48rem) 60vw, 100vw', 'Inspectors can make new product entries from any smartphone or tablet.' %}
 
 ## The result
 
@@ -34,4 +34,4 @@ The best ideas to improve the concept came from the customers themselves. Upon c
 	<div class="attribution">Peter Koury, <span>President, TA Industrial Solutions</span></div>
 </blockquote>
 
-The collaborative nature of the product build out - between Sefer Design Co., TA, and their customers - resulted in a nascent but vital tool that can be improved upon for years to come. Most importantly, it allowed TA Industrial Solutions to provide a critical service to their lineup.
+The collaborative nature of the product buildout &ndash; between Sefer Design Co., TA, and their customers &ndash; resulted in a nascent but vital tool that can be improved upon for years to come. Most importantly, it allowed TA Industrial Solutions to provide a critical service to their lineup.

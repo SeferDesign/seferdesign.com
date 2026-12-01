@@ -67,6 +67,14 @@
 		margin-bottom: 3.5rem;
 	}
 
+	p {
+		margin-top: 1rem;
+		max-width: 42.5rem;
+		color: var(--site-ink-muted);
+		font-size: 1.1875rem;
+		line-height: 1.5;
+	}
+
 }
 
 
@@ -75,6 +83,11 @@
 .home-work {
 	@include mixins.inner;
 	padding-block: var(--site-section-space);
+
+	// A second list directly below the first: the first already pads the gap.
+	&--internal {
+		padding-top: 0;
+	}
 }
 
 // ---- Philosophy -------------------------------------------------------

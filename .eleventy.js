@@ -25,8 +25,8 @@ async function imageShortcode(src, alt, klass = '', loading = 'lazy', sizes = nu
 
 async function imageFigureShortcode(src, alt, klass = '', loading = 'lazy', sizes = null, caption = null) {
 	const classTokens = (klass || '').split(/\s+/).filter(Boolean);
-	const divClassTokens = classTokens.filter((token) => token === 'ipad');
-	const imageClassTokens = classTokens.filter((token) => token !== 'ipad');
+	const divClassTokens = classTokens.filter((token) => token === 'ipad' || token === 'fit');
+	const imageClassTokens = classTokens.filter((token) => token !== 'ipad' && token !== 'fit');
 	const divClassAttr = divClassTokens.length ? ` class="${divClassTokens.join(' ')}"` : '';
 	const imageKlass = imageClassTokens.join(' ');
 

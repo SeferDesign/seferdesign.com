@@ -1,8 +1,8 @@
 ---
 layout: 'services'
 title: 'Services'
-seoTitle: "Services: Fractional CTO, Software Engineering & Web Development"
-metaDescription: "Sefer Design Co., a Chicago tech studio, offers fractional CTO guidance, custom software engineering for internal tools and workflows, and web development."
+seoTitle: "Services: Fractional CTO, Software & Web Development"
+metaDescription: "Fractional CTO, custom software engineering, and web development from Sefer Design Co. in Chicago. On retainer or per project, with limited availability."
 heading: "What we're good at."
 services:
   - title: 'Fractional CTO'
@@ -17,6 +17,10 @@ services:
     examples:
       - title: 'First Time Quality'
         url: '/ftq/'
+      - title: 'Sefer Biz'
+        url: '/sefer-biz/'
+      - title: 'RSS Reader'
+        url: '/rss-reader/'
   - title: 'Web Development'
     summary: 'Focused, clear websites that do their job.'
     text: "From a company site to a store with tens of thousands of products, we design and build websites that stay simple for visitors and easy for your team to run. We care about speed, readability, and accessibility as much as how it looks."

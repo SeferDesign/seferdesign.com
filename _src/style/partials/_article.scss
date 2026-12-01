@@ -155,6 +155,21 @@
 
 	}
 
+	// App screenshots shown whole instead of cropped: natural height and a
+	// hairline border, since the screenshots are mostly white like the page.
+	figure > div.fit,
+	.grid-figures figure > div.fit {
+		height: auto;
+		border: 1px solid var(--site-line);
+		background: none;
+	}
+
+	// Two phone screenshots side by side, at every width but not too large.
+	.grid-figures--phones {
+		grid-template-columns: 1fr 1fr;
+		max-width: 30rem;
+	}
+
 	// A client quote: full-width panel.
 	blockquote {
 

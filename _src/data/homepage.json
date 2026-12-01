@@ -1,7 +1,11 @@
 {
 	"work": {
-		"heading": "Recent work.",
+		"heading": "Client work.",
 		"linkLabel": "Read case studies"
+	},
+	"internal": {
+		"heading": "Recent internal projects.",
+		"text": "Tools we built for ourselves, to work exactly the way we do."
 	},
 	"philosophy": {
 		"heading": "The tools change. Our principles don't.",

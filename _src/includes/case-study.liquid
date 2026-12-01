@@ -8,10 +8,13 @@ customPage: true
 		<a class="case-study__back" href="/case-studies/">&larr; All case studies</a>
 		<h1>{{ title }}</h1>
 		{% if description %}<p class="case-study__lead">{{ description }}</p>{% endif %}
+		{% if githubUrl %}
+		<p class="case-study__links">{% include '_partials/button', href: githubUrl, label: 'View on GitHub', tone: 'ghost' %}</p>
+		{% endif %}
 	</header>
 
 	{% if featuredImage %}
-	<figure class="case-study__hero">
+	<figure class="case-study__hero{% if featuredImageFit %} case-study__hero--fit{% endif %}">
 		<div>{% image featuredImage, featuredImageAlt, 'case-study__hero-image', 'eager', '(min-width: 70rem) 70rem, 100vw' %}</div>
 		{% if featuredCaption %}<figcaption>{{ featuredCaption }}</figcaption>{% endif %}
 	</figure>

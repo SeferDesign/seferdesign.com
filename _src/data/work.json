@@ -15,5 +15,17 @@
 			"outcome": "Fixing the “bugs” on the largest online bug retailer.",
 			"url": "/bioquipbugs/"
 		}
+	],
+	"internal": [
+		{
+			"title": "Sefer Biz",
+			"outcome": "Clients, invoices, and expenses in one tool that works the way we do.",
+			"url": "/sefer-biz/"
+		},
+		{
+			"title": "RSS Reader",
+			"outcome": "A news reader for iPhone, iPad, and Mac that works just the right way.",
+			"url": "/rss-reader/"
+		}
 	]
 }
