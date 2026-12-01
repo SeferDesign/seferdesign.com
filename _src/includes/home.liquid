@@ -32,12 +32,10 @@ hidePrivacyLink: true
 </section>
 
 <section class="home-quote">
-	<div class="home-quote__body">
-		<blockquote>
-			<p><q>{{ homepage.testimonial.quote }}</q></p>
-		</blockquote>
-		<p class="home-quote__by"><strong>{{ homepage.testimonial.name }}</strong> <span>{{ homepage.testimonial.role }}</span></p>
-	</div>
+	<blockquote>
+		<p><q>{{ homepage.testimonial.quote }}</q></p>
+	</blockquote>
+	<p class="home-quote__by"><strong>{{ homepage.testimonial.name }}</strong> <span>{{ homepage.testimonial.role }}</span></p>
 </section>
 
 {% include '_partials/cta-band', heading: homepage.cta.heading, text: homepage.cta.text, label: homepage.cta.buttonLabel %}

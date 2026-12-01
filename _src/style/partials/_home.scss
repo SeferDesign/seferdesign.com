@@ -86,21 +86,26 @@
 
 	&__inner {
 
+		// Same arrangement as .site-cta: text on the left, the action on the
+		// far right and vertically centred beside it.
 		@include mixins.inner;
-		display: grid;
-		gap: 2rem;
+		display: flex;
+		flex-flow: row wrap;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 2rem 3rem;
 		padding-block: 4.5rem 5rem;
 
 		@include mixins.mq('desktop') {
-			grid-template-columns: 1fr 22.5rem;
-			column-gap: 6rem;
-			align-items: end;
+			align-items: center;
 			padding-block: 7rem 7.5rem;
 		}
 
 	}
 
 	&__intro {
+
+		max-width: 45rem;
 
 		h2 {
 			max-width: 45rem;
@@ -117,7 +122,7 @@
 	}
 
 	&__link {
-		justify-self: start;
+		flex: none;
 		padding-block: 0.375rem;
 		margin-block: -0.375rem;
 		color: var(--site-inverse-ink);
@@ -131,21 +136,24 @@
 
 .home-quote {
 
+	// Same arrangement as the sections around it: text on the left, a
+	// counterweight at the far right, bottom-aligned with the quote.
 	@include mixins.inner;
-	display: grid;
-	gap: 2rem;
+	display: flex;
+	flex-flow: row wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1.75rem 3rem;
 	padding-block: 4.5rem 4rem;
 
 	@include mixins.mq('desktop') {
 		padding-block: 7.5rem 6.5rem;
 	}
 
-	&__body {
-		max-width: 52rem;
-	}
-
 	blockquote {
 
+		flex: 1 1 28rem;
+		max-width: 52rem;
 		padding: 0;
 		background: none;
 		font-size: clamp(1.5rem, 3vw, 2.125rem);
@@ -156,12 +164,15 @@
 		p {
 			font-size: inherit;
 			line-height: inherit;
+			// Hang the opening quote mark in the margin so the first letter
+			// lines up with the lines below it.
+			text-indent: -0.32em;
 		}
+
 
 	}
 
 	&__by {
-		margin-top: 1.75rem;
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;
@@ -170,8 +181,11 @@
 		span {
 			color: var(--site-ink-muted);
 		}
+
+		@include mixins.mq('desktop') {
+			flex: none;
+			text-align: right;
+		}
 	}
 
-
 }
-
