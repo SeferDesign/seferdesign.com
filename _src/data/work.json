@@ -14,11 +14,6 @@
 			"title": "BioQuipBugs",
 			"outcome": "Fixing the “bugs” on the largest online bug retailer.",
 			"url": "/bioquipbugs/"
-		},
-		{
-			"title": "Kelly in the City",
-			"outcome": "A 72%+ reduction in page load time, without a dramatic redesign.",
-			"url": "/kelly-in-the-city/"
 		}
 	]
 }
