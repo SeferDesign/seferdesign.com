@@ -1,0 +1,116 @@
+{%- comment -%}
+	JSON-LD. The studio itself (ProfessionalService) is described on the home page and
+	referenced by @id from everything else. Case studies get an Article and breadcrumbs.
+{%- endcomment -%}
+{%- assign orgId = site.url | append: '/#organization' -%}
+{%- if page.url == '/' %}
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "ProfessionalService",
+			"@id": {{ orgId | json }},
+			"name": {{ site.title | json }},
+			"legalName": {{ site.company_name | json }},
+			"alternateName": ["Sefer Design Company", "SeferDesignCo."],
+			"url": {{ site.url | append: '/' | json }},
+			"image": {{ site.url | append: site.openGraph.image.path | json }},
+			"description": {{ site.descriptionLong | json }},
+			"email": "hello@seferdesign.com",
+			"address": {
+				"@type": "PostalAddress",
+				"addressLocality": "Chicago",
+				"addressRegion": "IL",
+				"addressCountry": "US"
+			},
+			"areaServed": "Chicago, IL",
+			{%- if site.googleBusinessProfile.cid %}
+			"hasMap": {{ 'https://www.google.com/maps?cid=' | append: site.googleBusinessProfile.cid | json }},
+			{%- endif %}
+			"sameAs": [
+				{%- for url in site.sameAs %}{{ url | json }}{% unless forloop.last and site.googleBusinessProfile.cid == blank %},{% endunless %}{% endfor %}
+				{%- if site.googleBusinessProfile.cid %}{{ 'https://www.google.com/maps?cid=' | append: site.googleBusinessProfile.cid | json }}{% endif %}
+			],
+			"founder": {
+				"@type": "Person",
+				"name": "Robert Sefer",
+				"jobTitle": "Principal"
+			},
+			"knowsAbout": ["Fractional CTO services", "Software engineering", "Internal business tools", "Web development", "Web design", "E-commerce"],
+			"hasOfferCatalog": {
+				"@type": "OfferCatalog",
+				"name": "Services",
+				"itemListElement": [
+					{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fractional CTO" } },
+					{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Software Engineering" } },
+					{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Development" } }
+				]
+			}
+		},
+		{
+			"@type": "WebSite",
+			"@id": {{ site.url | append: '/#website' | json }},
+			"url": {{ site.url | append: '/' | json }},
+			"name": {{ site.title | json }},
+			"publisher": { "@id": {{ orgId | json }} }
+		}
+	]
+}
+</script>
+{%- endif %}
+{%- if page.url == '/services/' %}
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@graph": [
+		{%- for service in services %}
+		{%- assign serviceSlug = service.title | slugify %}
+		{
+			"@type": "Service",
+			"@id": {{ site.url | append: page.url | append: '#' | append: serviceSlug | json }},
+			"name": {{ service.title | json }},
+			"description": {{ service.summary | append: ' ' | append: service.text | json }},
+			"serviceType": {{ service.title | json }},
+			"provider": { "@id": {{ orgId | json }} }
+		},
+		{%- endfor %}
+		{
+			"@type": "BreadcrumbList",
+			"itemListElement": [
+				{ "@type": "ListItem", "position": 1, "name": "Home", "item": {{ site.url | append: '/' | json }} },
+				{ "@type": "ListItem", "position": 2, "name": "Services", "item": {{ site.url | append: page.url | json }} }
+			]
+		}
+	]
+}
+</script>
+{%- endif %}
+{%- if tags contains 'caseStudy' %}
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "Article",
+			"@id": {{ site.url | append: page.url | append: '#article' | json }},
+			"headline": {{ title | json }},
+			"description": {{ metaDescription | default: description | json }},
+			"image": {{ socialImageUrl | json }},
+			"dateModified": {{ page.date | date: '%Y-%m-%d' | json }},
+			"mainEntityOfPage": {{ site.url | append: page.url | json }},
+			"author": { "@id": {{ orgId | json }} },
+			"publisher": { "@id": {{ orgId | json }} }
+		},
+		{
+			"@type": "BreadcrumbList",
+			"itemListElement": [
+				{ "@type": "ListItem", "position": 1, "name": "Home", "item": {{ site.url | append: '/' | json }} },
+				{ "@type": "ListItem", "position": 2, "name": "Case Studies", "item": {{ site.url | append: '/case-studies/' | json }} },
+				{ "@type": "ListItem", "position": 3, "name": {{ title | json }}, "item": {{ site.url | append: page.url | json }} }
+			]
+		}
+	]
+}
+</script>
+{%- endif %}

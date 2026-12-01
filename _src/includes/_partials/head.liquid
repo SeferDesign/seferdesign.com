@@ -1,10 +1,11 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>{% if page.url != '/' %}{{ title }} | {{ site.title }}{% else %}{{ site.title }} | {{ site.description }}{% endif %}</title>
 	{% include '_partials/open-graph' %}
+	{% include '_partials/structured-data' %}
 	<meta name="generator" content="{{ eleventy.generator }}">
 	<link rel="shortcut icon" href="/favicon.png" />
+	<link rel="preload" href="/dist/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
 	<style>{{ "./_src/style/style.scss" | sass }}</style>
 	<script type="speculationrules">
 		{

@@ -1,0 +1,111 @@
+@use "mixins";
+@use "variables";
+
+// Product pages (Music Menu Bar).
+
+.product {
+
+	padding-bottom: 4rem;
+
+	@include mixins.mq('desktop') {
+		padding-bottom: 6rem;
+	}
+
+	&__head {
+
+		@include mixins.inner;
+		display: grid;
+		gap: 2rem;
+		padding-block: 3rem 2.5rem;
+
+		@include mixins.mq('desktop') {
+			grid-template-columns: 1fr auto;
+			column-gap: 4rem;
+			align-items: end;
+			padding-block: 5rem 4.5rem;
+		}
+
+		h1 {
+			font-size: clamp(3rem, 8.2vw, 5.25rem);
+			font-weight: variables.$font-weight-bold;
+			letter-spacing: -0.035em;
+			line-height: 1.02;
+		}
+
+	}
+
+	&__lead {
+		margin-top: 1.75rem;
+		max-width: 40rem;
+		color: var(--site-ink-muted);
+		font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+		line-height: 1.5;
+
+		@include mixins.mq('desktop') {
+			margin-top: 2rem;
+		}
+	}
+
+	&__badge {
+		justify-self: start;
+
+		@include mixins.mq('desktop') {
+			justify-self: end;
+		}
+	}
+
+	&__badge-image {
+		display: block;
+		width: auto;
+		height: 3.5rem;
+	}
+
+	&__hero {
+
+		@include mixins.inner;
+		overflow: hidden;
+		background: var(--site-panel);
+		border-radius: var(--site-radius);
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+
+	}
+
+	// Extra screenshots under the hero: stacked on phones, two across on desktop.
+	&__gallery {
+
+		@include mixins.inner;
+		display: grid;
+		gap: 1rem;
+		margin-top: 1rem;
+
+		@include mixins.mq(variables.$screen-sm) {
+			grid-template-columns: 1fr 1fr;
+			gap: 1.5rem;
+			margin-top: 1.5rem;
+		}
+
+		.screenshot {
+			margin: 0;
+			overflow: hidden;
+			background: #000;
+			border-radius: var(--site-radius);
+		}
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+
+	}
+
+	&__closing {
+		margin-top: 5rem;
+	}
+
+}

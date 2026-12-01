@@ -1,0 +1,31 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.title }}
+
+> {{ site.title }} ({{ site.company_name }}) is a Chicago tech studio that designs and builds web applications, internal tools, and websites for small businesses that want to grow, and provides fractional CTO guidance. It works on retainer or per project and takes on a limited number of clients at a time. The studio is led by Robert Sefer, Principal. Contact: hello@seferdesign.com
+
+How the studio works: it focuses on simple, clear outcomes, acts as a cautious technologist (proven, flexible solutions over hype), is honest about what it is and is not good at, and works closely with each client on what the project needs to accomplish.
+
+## Pages
+
+- [Home]({{ site.url }}/): What the studio does, client work, and internal projects.
+- [Philosophy]({{ site.url }}/philosophy/): The four principles behind every project.
+- [Services]({{ site.url }}/services/): Fractional CTO, software engineering for internal tools and custom workflows, and web development. Retainer or per project.
+- [Case Studies]({{ site.url }}/case-studies/): Client projects with outcomes, plus internal tools the studio built for itself.
+- [Contact]({{ site.url }}/contact/): Email hello@seferdesign.com or schedule an introductory call.
+
+## Case studies
+{% for item in work.items %}{% for study in collections.caseStudy %}{% if study.url == item.url %}
+- [{{ study.data.title }}]({{ site.url }}{{ study.url }}): {{ study.data.metaDescription }}{% endif %}{% endfor %}{% endfor %}
+
+## Recent internal projects
+
+Tools the studio built for itself.
+{% for item in work.internal %}{% for study in collections.caseStudy %}{% if study.url == item.url %}
+- [{{ study.data.title }}]({{ site.url }}{{ study.url }}): {{ study.data.metaDescription }}{% endif %}{% endfor %}{% endfor %}
+
+## Optional
+
+- [Privacy Policy]({{ site.url }}/privacy-policy/): Privacy policy for Sefer Design Company LLC apps and services.

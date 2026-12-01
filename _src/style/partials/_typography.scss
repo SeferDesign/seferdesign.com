@@ -1,5 +1,4 @@
 @use "variables";
-@use "mixins";
 
 @font-face {
 	font-family: 'Inter';
@@ -22,92 +21,8 @@ b {
 	font-weight: variables.$font-weight-bold;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	font-weight: variables.$font-weight-boldish;
-}
-
-h1 {
-
-	&,
-	&.seo-only + h2 {
-
-		font-size: 2rem;
-
-		@include mixins.mq(variables.$screen-xs) {
-			font-size: 3rem;
-		}
-
-	}
-
-	span {
-		color: var(--color-text-alt);
-	}
-
-}
-
-h2 {
-
-	font-size: 1.75rem;
-
-	@include mixins.mq(variables.$screen-xs) {
-		font-size: 2.25rem;
-	}
-
-}
-
 a {
 	color: currentColor;
 	text-decoration: underline;
 	font-weight: variables.$font-weight-bold;
-}
-
-article {
-
-	& > * {
-
-		margin: 0px;
-
-		&:not(:first-child) {
-			margin-top: 1rem;
-		}
-
-		&.seo-only + *:not(:first-child) {
-			margin-top: 0px;
-		}
-
-	}
-
-	p,
-	q,
-	ul,
-	ol {
-
-		font-size: 1.25rem;
-		line-height: 1.35;
-
-		@include mixins.mq(variables.$screen-xs) {
-			font-size: 1.25rem;
-		}
-
-		@include mixins.mq(variables.$screen-lg) {
-			font-size: 1.5rem;
-		}
-
-	}
-
-	a {
-
-		transition: color var(--transition-speed);
-
-		&:hover {
-			color: var(--color-link);
-		}
-
-	}
-
 }

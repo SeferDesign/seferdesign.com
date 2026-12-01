@@ -1,0 +1,31 @@
+{
+	"items": [
+		{
+			"title": "First Time Quality",
+			"outcome": "From outline and prototype to product, built for inspectors on the factory floor.",
+			"url": "/ftq/"
+		},
+		{
+			"title": "Meal Plans",
+			"outcome": "Turning consulting into products, for thousands of subscribers.",
+			"url": "/meal-plans/"
+		},
+		{
+			"title": "BioQuipBugs",
+			"outcome": "Fixing the “bugs” on the largest online bug retailer.",
+			"url": "/bioquipbugs/"
+		}
+	],
+	"internal": [
+		{
+			"title": "Sefer Biz",
+			"outcome": "Clients, invoices, and expenses in one tool that works the way we do.",
+			"url": "/sefer-biz/"
+		},
+		{
+			"title": "RSS Reader",
+			"outcome": "A news reader for iPhone, iPad, and Mac that works just the right way.",
+			"url": "/rss-reader/"
+		}
+	]
+}

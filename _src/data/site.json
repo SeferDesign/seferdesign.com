@@ -2,8 +2,8 @@
 	"url": "https://seferdesign.com",
 	"title": "Sefer Design Co.",
 	"company_name": "Sefer Design Company LLC",
-	"description": "Chicago Web Design and Web Development",
-	"descriptionLong": "Chicago Web Design and Web Development. We make all kinds of digital products, from web sites to internal tools that help you run your business.",
+	"description": "Chicago Web Development & Fractional CTO",
+	"descriptionLong": "Sefer Design Co. is a Chicago tech studio building web apps, internal tools, and websites for small businesses, with fractional CTO guidance.",
 	"openGraph": {
 		"image": {
 			"path": "/open-graph.jpg",
@@ -11,5 +11,12 @@
 			"width": "1200",
 			"height": "630"
 		}
-	}
+	},
+	"googleBusinessProfile": {
+		"cid": "8637573688099532953"
+	},
+	"sameAs": [
+		"https://www.linkedin.com/company/sefer-design",
+		"https://github.com/SeferDesign"
+	]
 }

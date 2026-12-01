@@ -1,0 +1,123 @@
+@use "mixins";
+@use "variables";
+
+// Case study index: used on the home page and on Case Studies. Rows are
+// numbered with a CSS counter, so reordering the data renumbers them.
+
+// ---- Work index -------------------------------------------------------
+
+.work-index {
+
+	counter-reset: work;
+	border-bottom: 1px solid var(--site-line);
+
+	li {
+		counter-increment: work;
+	}
+
+}
+
+.work-row {
+
+	display: grid;
+	grid-template-columns: 2rem 1fr auto;
+	align-items: start;
+	gap: 0.5rem 1rem;
+	padding-block: 1.5rem;
+	border-top: 1px solid var(--site-line);
+	color: var(--site-ink);
+	text-decoration: none;
+
+	&__number {
+		padding-top: 0.5rem;
+		color: var(--site-ink-muted);
+		font-size: 0.8125rem;
+		letter-spacing: 0.02em;
+
+		&:before {
+			content: counter(work, decimal-leading-zero);
+		}
+	}
+
+	&__main {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		min-width: 0;
+	}
+
+	&__title {
+		color: var(--site-ink-muted);
+		font-size: clamp(1.875rem, 6vw, 3rem);
+		font-weight: variables.$font-weight-bold;
+		letter-spacing: -0.035em;
+		line-height: 1.05;
+		transition: color var(--transition-speed);
+	}
+
+	&__outcome {
+		grid-column: 2 / -1;
+		color: var(--site-ink-muted);
+		font-size: 1.0625rem;
+		line-height: 1.5;
+		font-weight: 400;
+	}
+
+	&__arrow {
+		grid-column: 3;
+		grid-row: 1;
+		padding-top: 0.25rem;
+		color: var(--site-ink-muted);
+		font-size: 1.625rem;
+		line-height: 1;
+		transition: transform var(--transition-speed) ease, color var(--transition-speed);
+	}
+
+	&:hover &__title,
+	&:focus-visible &__title,
+	&:hover &__arrow,
+	&:focus-visible &__arrow {
+		color: var(--site-ink);
+	}
+
+	&:hover &__arrow,
+	&:focus-visible &__arrow {
+		transform: translateX(6px);
+	}
+
+	@include mixins.mq('desktop') {
+
+		display: flex;
+		align-items: center;
+		gap: 1.75rem;
+		min-height: 8.5rem;
+		padding-block: 1.25rem;
+
+		&__number {
+			flex: none;
+			width: 2.25rem;
+			padding-top: 0;
+		}
+
+		&__main {
+			flex: 1;
+			gap: 0.625rem;
+		}
+
+		// Narrower on tablets so long unbreakable titles (BioQuipBugs) keep their room.
+		&__outcome {
+			flex: none;
+			width: clamp(11rem, 26vw, 18rem);
+		}
+
+		&__arrow {
+			flex: none;
+			width: 2rem;
+			padding-top: 0;
+			text-align: right;
+		}
+
+	}
+
+}
+

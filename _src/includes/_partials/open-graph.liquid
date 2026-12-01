@@ -1,9 +1,49 @@
-<meta name="description" content="{% if description not empty %}{{ description }}{% else %}{{ site.descriptionLong }}{% endif %}" />
+{%- comment -%}
+	Per-page SEO: title, description, canonical, robots, Open Graph and Twitter cards.
+	Page front matter can set: seoTitle, metaDescription, noindex, and featuredImage
+	(used as the social image). Everything falls back to the sitewide defaults in site.json.
+{%- endcomment -%}
+{%- assign pageTitle = seoTitle | default: title -%}
+{%- assign pageDescription = metaDescription | default: site.descriptionLong -%}
+{%- if page.url == '/' -%}
+	{%- assign fullTitle = site.title | append: ' | ' | append: site.description -%}
+	{%- assign shareTitle = site.title -%}
+{%- elsif pageTitle != blank -%}
+	{%- assign fullTitle = pageTitle | append: ' | ' | append: site.title -%}
+	{%- assign shareTitle = pageTitle -%}
+{%- else -%}
+	{%- assign fullTitle = 'Redirecting | ' | append: site.title -%}
+	{%- assign shareTitle = site.title -%}
+{%- endif -%}
+{%- if featuredImage -%}
+	{%- capture socialImageRaw %}{% socialImage featuredImage %}{% endcapture -%}
+	{%- assign socialImageParts = socialImageRaw | split: '|' -%}
+	{%- assign socialImageUrl = site.url | append: socialImageParts[0] -%}
+	{%- assign socialImageWidth = socialImageParts[1] -%}
+	{%- assign socialImageHeight = socialImageParts[2] -%}
+{%- else -%}
+	{%- assign socialImageUrl = site.url | append: site.openGraph.image.path -%}
+	{%- assign socialImageWidth = site.openGraph.image.width -%}
+	{%- assign socialImageHeight = site.openGraph.image.height -%}
+{%- endif -%}
+<title>{{ fullTitle | escape }}</title>
+<meta name="description" content="{{ pageDescription | escape }}" />
+{%- unless redirect_url %}
+<link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+{%- endunless %}
+{%- if noindex %}
+<meta name="robots" content="noindex, follow" />
+{%- endif %}
 <meta property="og:type" content="website" />
-<meta property="og:title" content="{% if page.url != '/' %}{{ title }}{% else %}{{ site.title }}{% endif %}" />
-<meta property="og:description" content="{% if description not empty %}{{ description }}{% else %}{{ site.descriptionLong }}{% endif %}" />
+<meta property="og:site_name" content="{{ site.title | escape }}" />
+<meta property="og:title" content="{{ shareTitle | escape }}" />
+<meta property="og:description" content="{{ pageDescription | escape }}" />
 <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
-<meta property="og:image" content="{{ site.url }}{{ site.openGraph.image.path }}" />
-<meta property="og:image:type" content="{{ site.openGraph.image.type }}" />
-<meta property="og:image:width" content="{{ site.openGraph.image.width }}" />
-<meta property="og:image:height" content="{{ site.openGraph.image.height }}" />
+<meta property="og:image" content="{{ socialImageUrl }}" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="{{ socialImageWidth }}" />
+<meta property="og:image:height" content="{{ socialImageHeight }}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ shareTitle | escape }}" />
+<meta name="twitter:description" content="{{ pageDescription | escape }}" />
+<meta name="twitter:image" content="{{ socialImageUrl }}" />

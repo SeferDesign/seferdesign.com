@@ -1,0 +1,226 @@
+@use "mixins";
+@use "variables";
+
+// Long-form article body (case studies, product pages). Markdown renders a
+// flat run of h2 / p / figure / blockquote; on desktop each h2 becomes a label
+// in the left column and the content sits in a reading column.
+
+.article-body {
+
+	@include mixins.inner;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+
+	@include mixins.mq('desktop') {
+		grid-template-columns: 15rem minmax(0, 45rem) 1fr;
+		column-gap: 3rem;
+	}
+
+	// On phones the heading sits above its paragraphs, so it needs real
+	// weight to read as a heading. On desktop it is a quiet left-hand label.
+	h2 {
+		margin: 3.5rem 0 1rem;
+		font-size: 1.875rem;
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		line-height: 1.1;
+
+		@include mixins.mq('desktop') {
+			grid-column: 1;
+			margin: 5.5rem 0 0;
+			padding-top: 0.25rem;
+			font-size: 1.0625rem;
+			font-weight: variables.$font-weight-bold;
+			letter-spacing: -0.01em;
+			line-height: 1.4;
+		}
+	}
+
+	& > p,
+	& > ol,
+	& > ul,
+	& > figure,
+	& > div {
+
+		@include mixins.mq('desktop') {
+			grid-column: 2;
+		}
+
+	}
+
+	& > h2 + p,
+	& > h2 + ol {
+
+		@include mixins.mq('desktop') {
+			margin-top: 5.5rem;
+		}
+
+	}
+
+	// The first section follows the page header directly, which already provides the space.
+	& > h2:first-child,
+	& > h2:first-child + p {
+		margin-top: 0;
+	}
+
+	p,
+	li {
+		font-size: 1.1875rem;
+		line-height: 1.7;
+	}
+
+	& > p,
+	& > ol,
+	& > ul {
+		margin: 0;
+	}
+
+	& > figure + p,
+	& > .grid-figures + p {
+		margin-top: 2.5rem;
+	}
+
+	& > blockquote + p,
+	& > p + p,
+	& > p + ol,
+	& > ol + p,
+	& > ul + p {
+		margin-top: 1.5rem;
+	}
+
+	ol,
+	ul {
+		padding-left: 1.5rem;
+	}
+
+	ol {
+		list-style: decimal;
+	}
+
+	ul {
+		list-style: disc;
+	}
+
+	li + li {
+		margin-top: 0.5rem;
+	}
+
+	a {
+		text-underline-offset: 4px;
+	}
+
+	// Figures: the whole image at its natural proportions (never cropped), with
+	// a hairline border since many screenshots are white like the page.
+	figure {
+
+		margin: 2.5rem 0 0;
+
+		& > div {
+			overflow: hidden;
+			border: 1px solid var(--site-line);
+			border-radius: var(--site-radius);
+		}
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+
+		figcaption {
+			margin-top: 0.75rem;
+			color: var(--site-ink-muted);
+			font-size: 0.875rem;
+		}
+
+	}
+
+	.grid-figures {
+
+		display: grid;
+		gap: 1.5rem;
+		align-items: start;
+		margin-top: 2.5rem;
+
+		@include mixins.mq(variables.$screen-sm) {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		figure {
+			margin: 0;
+		}
+
+	}
+
+	// Two phone screenshots side by side, at every width but not too large.
+	.grid-figures--phones {
+		grid-template-columns: 1fr 1fr;
+		max-width: 30rem;
+	}
+
+	// A client quote: full-width panel.
+	blockquote {
+
+		grid-column: 1 / -1;
+		margin: 4rem 0 0;
+		padding: 2.5rem 1.75rem;
+		background: var(--site-panel);
+		border-radius: var(--site-radius);
+
+		@include mixins.mq('desktop') {
+			margin-top: 7rem;
+			padding: 5rem 4.5rem;
+		}
+
+		q {
+			display: block;
+			font-size: clamp(1.375rem, 3vw, 2.125rem);
+			font-weight: variables.$font-weight-boldish;
+			letter-spacing: -0.03em;
+			line-height: 1.3;
+		}
+
+		.attribution {
+			margin-top: 1.5rem;
+			font-size: 0.9375rem;
+			font-weight: variables.$font-weight-bold;
+
+			span {
+				color: var(--site-ink-muted);
+				font-weight: variables.$font-weight-boldish;
+			}
+		}
+
+	}
+
+	// The one big number (used when a project has a single headline result).
+	.case-study__stat {
+
+		margin: 0;
+		color: var(--site-ink);
+		font-size: 1.625rem;
+		font-weight: variables.$font-weight-bold;
+		letter-spacing: -0.025em;
+		line-height: 1.2;
+
+		span {
+			display: block;
+			margin-bottom: 1rem;
+			font-size: clamp(5rem, 18vw, 10rem);
+			letter-spacing: -0.06em;
+			line-height: 0.9;
+		}
+
+	}
+
+	& > h2 + .case-study__stat {
+		@include mixins.mq('desktop') {
+			margin-top: 5.5rem;
+		}
+	}
+
+	& > .case-study__stat + p {
+		margin-top: 2rem;
+	}
+
+}

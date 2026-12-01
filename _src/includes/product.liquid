@@ -1,0 +1,37 @@
+---
+layout: default
+customPage: true
+---
+<article class="product">
+
+	<header class="product__head">
+		<div>
+			<h1>{{ title }}</h1>
+			{% if description %}<p class="product__lead">{{ description }}</p>{% endif %}
+		</div>
+		{% if store %}
+		<a class="product__badge" href="{{ store }}">{% image './_src/images/svgs/download-mac-app-store-black.svg', 'Download on the Mac App Store', 'product__badge-image', 'eager', '200px' %}</a>
+		{% endif %}
+	</header>
+
+	{% if heroImage %}
+	<figure class="product__hero">
+		{% image heroImage, heroAlt, 'product__hero-image', 'eager', '(min-width: 70rem) 70rem, 100vw' %}
+	</figure>
+	{% endif %}
+
+	<div class="product__gallery">
+		{{ content }}
+	</div>
+
+	{% if closing %}
+	<section class="site-cta product__closing">
+		<div>
+			<h2>{{ closing.heading }}</h2>
+			<p>{{ closing.text }}</p>
+		</div>
+		{% if store %}<a href="{{ store }}">{% image './_src/images/svgs/download-mac-app-store-black.svg', 'Download on the Mac App Store', 'product__badge-image', 'lazy', '200px' %}</a>{% endif %}
+	</section>
+	{% endif %}
+
+</article>

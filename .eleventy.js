@@ -4,23 +4,38 @@ import fs from 'fs';
 import * as sass from 'sass';
 import * as esbuild from 'esbuild';
 
-async function imageShortcode(src, alt, klass = '', loading = 'lazy', sizes = null) {
+async function imageShortcode(src, alt, klass = '', loading = 'lazy', sizes = null, enlargeable = false) {
 	let extension = src.split('.').pop();
-	let formats = ['jpeg']; // webp, avif
+	let formats = ['webp', 'jpeg']; // JPEG stays as the fallback
 	if (extension === 'svg') {
 		formats = ['svg'];
 	}
-	return Image.generateHTML(await Image(src, {
-		widths: [200, 800, 1500],
-		formats: formats,
-		outputDir: './_site/dist/images/',
-		urlPath: '/dist/images/'
-	}), {
+	const attributes = {
 		alt,
 		sizes,
 		loading: loading,
+		decoding: 'async',
 		class: klass
-	});
+	};
+	// Images that load straight away are the likely largest-contentful-paint element.
+	if (loading === 'eager') {
+		attributes.fetchpriority = 'high';
+	}
+	const output = {
+		outputDir: './_site/dist/images/',
+		urlPath: '/dist/images/'
+	};
+	if (enlargeable && extension !== 'svg') {
+		// A larger copy for the click-to-enlarge viewer. It is not part of the
+		// srcset, so it only downloads when someone opens the viewer.
+		const large = await Image(src, { widths: [2400], formats: ['webp'], ...output });
+		attributes['data-full'] = large.webp[0].url;
+	}
+	return Image.generateHTML(await Image(src, {
+		widths: [200, 480, 800, 1500],
+		formats: formats,
+		...output
+	}), attributes);
 }
 
 async function imageFigureShortcode(src, alt, klass = '', loading = 'lazy', sizes = null, caption = null) {
@@ -32,16 +47,30 @@ async function imageFigureShortcode(src, alt, klass = '', loading = 'lazy', size
 
 	return `<figure>
 		<div${divClassAttr}>
-			${await imageShortcode(src, alt, imageKlass, loading, sizes, caption)}
+			${await imageShortcode(src, alt, imageKlass, loading, sizes, true)}
 		</div>
-		<figcaption>${caption}</figcaption>
+		${caption ? `<figcaption>${caption}</figcaption>` : ''}
 	</figure>`;
+}
+
+// URL, width and height of a 1200px-wide social-share image for a page, joined
+// by "|" so Liquid can split it. Used for per-page og:image / twitter:image.
+async function socialImageShortcode(src) {
+	const metadata = await Image(src, {
+		widths: [1200],
+		formats: ['jpeg'],
+		outputDir: './_site/dist/images/',
+		urlPath: '/dist/images/'
+	});
+	const file = metadata.jpeg[0];
+	return `${file.url}|${file.width}|${file.height}`;
 }
 
 export default (eleventyConfig) => {
 
 	eleventyConfig.addShortcode('image', imageShortcode);
 	eleventyConfig.addShortcode('imageFigure', imageFigureShortcode)
+	eleventyConfig.addShortcode('socialImage', socialImageShortcode);
 	eleventyConfig.addPassthroughCopy({ '_src/static': '.' });
 	eleventyConfig.addPassthroughCopy({ '_src/fonts': '/dist/fonts' });
 	eleventyConfig.addWatchTarget('_src/style');
@@ -61,7 +90,7 @@ export default (eleventyConfig) => {
 
 	eleventyConfig.addCollection('activePages', function(collectionsApi) {
 		return collectionsApi.getAll().filter(function(item) {
-			return item.data?.layout != 'redirect';
+			return item.data?.layout != 'redirect' && !item.data?.noindex;
 		});
 	});
 	eleventyConfig.setServerOptions({

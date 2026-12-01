@@ -1,0 +1,51 @@
+---
+layout: default
+customPage: true
+hidePrivacyLink: true
+---
+<section class="home-hero">
+	<div class="home-hero__content">
+		{{ content }}
+	</div>
+	<div class="home-hero__actions">
+		{% include '_partials/button', href: '/case-studies/', label: 'Browse our work' %}
+		{% include '_partials/button', href: '/contact/', label: 'Get in touch', tone: 'ghost' %}
+	</div>
+</section>
+
+<section class="home-work" aria-labelledby="home-work-heading">
+	<div class="home-section-head">
+		<h2 id="home-work-heading">{{ homepage.work.heading }}</h2>
+		{% include '_partials/button', href: '/case-studies/', label: homepage.work.linkLabel, tone: 'ghost' %}
+	</div>
+	{% include '_partials/work-index', items: work.items %}
+</section>
+
+<section class="home-work home-work--internal" aria-labelledby="home-internal-heading">
+	<div class="home-section-head">
+		<div>
+			<h2 id="home-internal-heading">{{ homepage.internal.heading }}</h2>
+			<p>{{ homepage.internal.text }}</p>
+		</div>
+	</div>
+	{% include '_partials/work-index', items: work.internal %}
+</section>
+
+<section class="home-philosophy" aria-labelledby="home-philosophy-heading">
+	<div class="home-philosophy__inner">
+		<div class="home-philosophy__intro">
+			<h2 id="home-philosophy-heading">{{ homepage.philosophy.heading }}</h2>
+			<p>{{ homepage.philosophy.text }}</p>
+		</div>
+		<a class="home-philosophy__link" href="/philosophy/">{{ homepage.philosophy.linkLabel }} <span aria-hidden="true">&rarr;</span></a>
+	</div>
+</section>
+
+<section class="home-quote">
+	<blockquote>
+		<p><q>{{ homepage.testimonial.quote }}</q></p>
+	</blockquote>
+	<p class="home-quote__by"><strong>{{ homepage.testimonial.name }}</strong> <span>{{ homepage.testimonial.role }}</span></p>
+</section>
+
+{% include '_partials/cta-band', heading: homepage.cta.heading, text: homepage.cta.text, label: homepage.cta.buttonLabel %}
