@@ -13,13 +13,6 @@ customPage: true
 		{% endif %}
 	</header>
 
-	{% if featuredImage %}
-	<figure class="case-study__hero{% if featuredImageFit %} case-study__hero--fit{% endif %}">
-		<div>{% image featuredImage, featuredImageAlt, 'case-study__hero-image', 'eager', '(min-width: 70rem) 70rem, 100vw' %}</div>
-		{% if featuredCaption %}<figcaption>{{ featuredCaption }}</figcaption>{% endif %}
-	</figure>
-	{% endif %}
-
 	<div class="article-body">
 		{{ content }}
 	</div>

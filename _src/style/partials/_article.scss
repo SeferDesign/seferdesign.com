@@ -57,6 +57,12 @@
 
 	}
 
+	// The first section follows the page header directly, which already provides the space.
+	& > h2:first-child,
+	& > h2:first-child + p {
+		margin-top: 0;
+	}
+
 	p,
 	li {
 		font-size: 1.1875rem;
@@ -103,28 +109,22 @@
 		text-underline-offset: 4px;
 	}
 
-	// Figures: a flat panel with a top-aligned crop, caption below.
+	// Figures: the whole image at its natural proportions (never cropped), with
+	// a hairline border since many screenshots are white like the page.
 	figure {
 
 		margin: 2.5rem 0 0;
 
 		& > div {
 			overflow: hidden;
-			height: 16rem;
-			background: var(--site-panel);
+			border: 1px solid var(--site-line);
 			border-radius: var(--site-radius);
-
-			@include mixins.mq('desktop') {
-				height: 20rem;
-			}
 		}
 
 		img {
 			display: block;
 			width: 100%;
-			height: 100%;
-			object-fit: cover;
-			object-position: top center;
+			height: auto;
 		}
 
 		figcaption {
@@ -139,6 +139,7 @@
 
 		display: grid;
 		gap: 1.5rem;
+		align-items: start;
 		margin-top: 2.5rem;
 
 		@include mixins.mq(variables.$screen-sm) {
@@ -147,21 +148,8 @@
 
 		figure {
 			margin: 0;
-
-			& > div {
-				height: 13rem;
-			}
 		}
 
-	}
-
-	// App screenshots shown whole instead of cropped: natural height and a
-	// hairline border, since the screenshots are mostly white like the page.
-	figure > div.fit,
-	.grid-figures figure > div.fit {
-		height: auto;
-		border: 1px solid var(--site-line);
-		background: none;
 	}
 
 	// Two phone screenshots side by side, at every width but not too large.

@@ -15,6 +15,8 @@ featuredCaption: 'New bioquipbugs.com Home Page'
 
 In early 2022, Royce Cumming was offered an opportunity he couldn't pass up. BioQuip Products Inc. was shuttered. This left the future of its subsidiary, BioQuipBugs, the largest online bug retailer, uncertain. As a passionate entomologist and bug expert, Royce jumped at the chance to purchase and take over this unique business. Upon taking the reins, he prioritized a complete overhaul of the company's website. With customers all over the globe, he knew how vital it was to have a modern, easy-to-use e-commerce system.
 
+{% imageFigure featuredImage, featuredImageAlt, '', 'lazy', '(min-width: 70rem) 45rem, (min-width: 48rem) 60vw, 100vw', featuredCaption %}
+
 ## The starting point
 
 While surveying the competitive landscape, Royce found others he admired but realized he could leapfrog them all with a new site. One email to Sefer Design Co. later, we were off. When we examined BQB's old site, two things stood out:

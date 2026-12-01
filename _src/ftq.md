@@ -15,6 +15,8 @@ featuredCaption: 'The Analyze dashboard allows inspectors to quickly identify co
 
 TA Industrial Solutions specializes in maximizing production line efficiency for finishers and metal fabricators. Many of these facilities use legacy techniques that, in modern times, slow the line down and result in frustrating redundancies. When TA saw an opportunity to help their customer base, they asked Sefer Design Co. for assistance.
 
+{% imageFigure featuredImage, featuredImageAlt, '', 'lazy', '(min-width: 70rem) 45rem, (min-width: 48rem) 60vw, 100vw', featuredCaption %}
+
 ## The goal
 
 Together, we set out to make a prototype product to fit customers' needs. The goal was to allow inspectors at the facilities to log new production items into the system, including metadata and imagery, and then analyze the logs to spot trends and areas for improvement.

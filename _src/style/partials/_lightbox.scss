@@ -1,0 +1,108 @@
+// Click-to-enlarge for case study images (see scripts/lightbox.js). The dialog
+// sits outside .site, so it uses fixed colors instead of the site variables.
+
+// ---- Trigger ----------------------------------------------------------
+// A button wrapping each picture. The focus ring is inset (the picture's frame
+// clips anything outside it) and has a dark and a white band so it shows on
+// both light screenshots and dark photos.
+
+.lightbox-trigger {
+
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	line-height: 0;
+	cursor: zoom-in;
+
+}
+
+.site .lightbox-trigger:focus-visible {
+	outline: 3px solid #121212;
+	outline-offset: -3px;
+	box-shadow: inset 0 0 0 6px #fff;
+}
+
+// ---- Viewer -----------------------------------------------------------
+
+html.lightbox-open {
+	overflow: hidden;
+}
+
+.lightbox {
+
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	margin: 0;
+	padding: 1.5rem;
+	border: 0;
+	background: rgba(0, 0, 0, 0.95);
+	color: #fff;
+
+	&[open] {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	&__figure {
+
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		max-width: 100%;
+		margin: 0;
+
+		img {
+			display: block;
+			width: auto;
+			max-width: 100%;
+			height: auto;
+			max-height: calc(100vh - 8rem);
+			max-height: calc(100dvh - 8rem);
+			border-radius: 0.5rem;
+			object-fit: contain;
+			cursor: default;
+		}
+
+		figcaption {
+			max-width: 45rem;
+			margin-top: 1rem;
+			color: #d4d4d4;
+			font-size: 0.9375rem;
+			line-height: 1.4;
+			text-align: center;
+		}
+
+	}
+
+	&__close {
+
+		position: fixed;
+		top: 1rem;
+		right: 1rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: #fff;
+		color: #121212;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 3px solid #fff;
+			outline-offset: 3px;
+		}
+
+	}
+
+}

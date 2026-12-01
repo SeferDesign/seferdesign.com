@@ -15,6 +15,8 @@ featuredCaption: 'Modular homepage.'
 
 Dr. Rachel Paul, widely known as “The College Nutritionist,” had built a steady private health consulting business. Along the way, she shared her knowledge on social media, eventually gaining a following of over three hundred thousand young people eager to improve their nutrition. Hoping to monetize her audience, Rachel developed a meal planning curriculum and offered it for sale on a popular digital course platform. She quickly grew frustrated with the system's limitations.
 
+{% imageFigure featuredImage, featuredImageAlt, '', 'lazy', '(min-width: 70rem) 45rem, (min-width: 48rem) 60vw, 100vw', featuredCaption %}
+
 ## The goal
 
 Rachel wanted to create a product that maintained the best parts of her old system (like the seamless signup process and easy content consumption), while dramatically expanding the toolset her customers could take advantage of. Enter Sefer Design Company.
