@@ -3,7 +3,7 @@ layout: 'philosophy'
 title: 'Philosophy'
 seoTitle: "Our Philosophy: Cautious Technologists"
 metaDescription: "We are cautious technologists focused on simple, clear outcomes. How Sefer Design Co., a Chicago web studio, approaches every project."
-heading: "The tools change. The principles don't."
+heading: "The tools change. Our principles don't."
 principles:
   - title: 'We focus on simple, clear outcomes.'
     text: "We prioritize all decision-making towards the stated goals. If a particular choice doesn't move us closer, we reconsider."

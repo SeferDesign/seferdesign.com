@@ -399,6 +399,15 @@ main:focus {
 	background: var(--site-panel);
 	border-radius: var(--site-radius);
 
+	// On phones the band runs edge to edge, so it has no side margin and no
+	// rounded corners. Its text keeps the page gutter.
+	@include mixins.mq('mobile') {
+		width: auto;
+		margin-inline: 0;
+		padding-inline: var(--site-gutter);
+		border-radius: 0;
+	}
+
 	@include mixins.mq('desktop') {
 		align-items: center;
 		margin-bottom: 6rem;

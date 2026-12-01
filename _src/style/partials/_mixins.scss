@@ -28,7 +28,9 @@
 	@if $name == 'desktop' {
 		$mqueryString: "(min-width: #{variables.$mobile-breakpoint})";
 	} @else if $name == 'mobile' {
-		$mqueryString: "(max-width: #{variables.$mobile-breakpoint-px - 1})";
+		// Just under the desktop min-width, so no viewport width (fractional ones
+		// included) falls between the two.
+		$mqueryString: "(max-width: #{variables.$mobile-breakpoint - 0.01rem})";
 	} @else {
 		$mqueryString: "(min-width: #{$name})";
 	}
