@@ -32,6 +32,11 @@
 		@include mixins.mq('desktop') {
 			margin-top: 2.25rem;
 		}
+
+		a {
+			color: var(--site-ink);
+			text-underline-offset: 4px;
+		}
 	}
 
 	&__actions {

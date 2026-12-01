@@ -11,6 +11,7 @@
 	<nav class="site-nav" id="site-nav" aria-label="Main">
 		<ul>
 			<li><a href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a></li>
+			<li><a href="/services/"{% if page.url == '/services/' %} aria-current="page"{% endif %}>Services</a></li>
 			<li><a href="/philosophy/"{% if page.url == '/philosophy/' %} aria-current="page"{% endif %}>Philosophy</a></li>
 			<li><a href="/case-studies/"{% if page.url == '/case-studies/' or tags contains 'caseStudy' %} aria-current="page"{% endif %}>Case Studies</a></li>
 			<li><a href="/contact/"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a></li>

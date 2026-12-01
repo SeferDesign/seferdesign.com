@@ -104,9 +104,10 @@
 			gap: 0.625rem;
 		}
 
+		// Narrower on tablets so long unbreakable titles (BioQuipBugs) keep their room.
 		&__outcome {
 			flex: none;
-			width: 18rem;
+			width: clamp(11rem, 26vw, 18rem);
 		}
 
 		&__arrow {

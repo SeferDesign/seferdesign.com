@@ -1,0 +1,30 @@
+---
+layout: default
+customPage: true
+---
+<section class="page-hero">
+	<h1>{{ heading }}</h1>
+	<div class="philosophy-intro">
+		{{ content }}
+	</div>
+</section>
+
+<section class="services" aria-label="Our services">
+	<ul>
+		{% for service in services %}
+		<li class="services__item">
+			<h2>{{ service.title }}</h2>
+			<div class="services__body">
+				<p class="services__summary">{{ service.summary }}</p>
+				<p>{{ service.text }}</p>
+				<p class="services__examples">
+					See it in practice:
+					{% for example in service.examples %}<a href="{{ example.url }}">{{ example.title }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+				</p>
+			</div>
+		</li>
+		{% endfor %}
+	</ul>
+</section>
+
+{% include '_partials/cta-band', heading: cta.heading, text: cta.text, label: cta.label %}
