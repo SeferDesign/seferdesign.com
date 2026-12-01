@@ -1,0 +1,30 @@
+# Sefer Design Co.
+
+> Sefer Design Co. (Sefer Design Company LLC) is a Chicago tech studio that designs and builds web applications, internal tools, and websites for small businesses that want to grow, and provides fractional CTO guidance. It works on retainer or per project and takes on a limited number of clients at a time. The studio is led by Robert Sefer, Principal. Contact: hello@seferdesign.com
+
+How the studio works: it focuses on simple, clear outcomes, acts as a cautious technologist (proven, flexible solutions over hype), is honest about what it is and is not good at, and works closely with each client on what the project needs to accomplish.
+
+## Pages
+
+- [Home](https://seferdesign.com/): What the studio does, client work, and internal projects.
+- [Philosophy](https://seferdesign.com/philosophy/): The four principles behind every project.
+- [Services](https://seferdesign.com/services/): Fractional CTO, software engineering for internal tools and custom workflows, and web development. Retainer or per project.
+- [Case Studies](https://seferdesign.com/case-studies/): Client projects with outcomes, plus internal tools the studio built for itself.
+- [Contact](https://seferdesign.com/contact/): Email hello@seferdesign.com or schedule an introductory call.
+
+## Case studies
+
+- [First Time Quality](https://seferdesign.com/ftq/): How Sefer Design Co. took TA Industrial Solutions from outline to prototype to product: a web app that lets factory inspectors log and analyze defects.
+- [Meal Plans by Dr. Rachel Paul](https://seferdesign.com/meal-plans/): How Sefer Design Co. built a custom meal planning platform for Dr. Rachel Paul, turning her consulting into a product with thousands of subscribers.
+- [BioQuipBugs](https://seferdesign.com/bioquipbugs/): How Sefer Design Co. rebuilt BioQuipBugs, the largest online bug retailer: a new dark design and 17,000+ SKUs migrated with a custom transfer tool.
+
+## Recent internal projects
+
+Tools the studio built for itself.
+
+- [Sefer Biz](https://seferdesign.com/sefer-biz/): How Sefer Design Co. built Sefer Biz, a custom internal tool for clients, invoices, and expenses that works the way we do and plugs into AI tools.
+- [RSS Reader](https://seferdesign.com/rss-reader/): How Sefer Design Co. built a native iPhone, iPad, and Mac news reader that works exactly the way we want, with no algorithmic feed to distract us.
+
+## Optional
+
+- [Privacy Policy](https://seferdesign.com/privacy-policy/): Privacy policy for Sefer Design Company LLC apps and services.
