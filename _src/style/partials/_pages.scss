@@ -161,11 +161,25 @@
 	padding-block: 3.5rem 5rem;
 
 	@include mixins.mq('desktop') {
-		grid-template-columns: 1fr 32.5rem;
-		column-gap: 6rem;
+		// Flexible columns: a fixed-width options column would push the
+		// page wider than the viewport on tablets.
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		column-gap: clamp(2rem, 5vw, 6rem);
 		align-items: start;
 		min-height: 41.25rem;
 		padding-block: 6rem 7.5rem;
+
+		h1 {
+			font-size: clamp(3rem, 6vw, 5.25rem);
+		}
+	}
+
+	@include mixins.mq('72rem') {
+		grid-template-columns: 1fr 32.5rem;
+
+		h1 {
+			font-size: clamp(3rem, 8.2vw, 5.25rem);
+		}
 	}
 
 	&__intro p {
@@ -222,6 +236,10 @@
 		letter-spacing: -0.035em;
 		line-height: 1.1;
 		overflow-wrap: anywhere;
+
+		@include mixins.mq('desktop') {
+			font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+		}
 	}
 
 	&__hint {
