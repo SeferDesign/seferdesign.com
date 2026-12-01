@@ -6,21 +6,27 @@ import * as esbuild from 'esbuild';
 
 async function imageShortcode(src, alt, klass = '', loading = 'lazy', sizes = null) {
 	let extension = src.split('.').pop();
-	let formats = ['jpeg']; // webp, avif
+	let formats = ['webp', 'jpeg']; // JPEG stays as the fallback
 	if (extension === 'svg') {
 		formats = ['svg'];
 	}
-	return Image.generateHTML(await Image(src, {
-		widths: [200, 800, 1500],
-		formats: formats,
-		outputDir: './_site/dist/images/',
-		urlPath: '/dist/images/'
-	}), {
+	const attributes = {
 		alt,
 		sizes,
 		loading: loading,
+		decoding: 'async',
 		class: klass
-	});
+	};
+	// Images that load straight away are the likely largest-contentful-paint element.
+	if (loading === 'eager') {
+		attributes.fetchpriority = 'high';
+	}
+	return Image.generateHTML(await Image(src, {
+		widths: [200, 480, 800, 1500],
+		formats: formats,
+		outputDir: './_site/dist/images/',
+		urlPath: '/dist/images/'
+	}), attributes);
 }
 
 async function imageFigureShortcode(src, alt, klass = '', loading = 'lazy', sizes = null, caption = null) {

@@ -6,7 +6,7 @@ metaDescription: "We're cautious technologists: simple, clear outcomes, proven t
 heading: "The tools change. Our principles don't."
 principles:
   - title: 'We focus on simple, clear outcomes.'
-    text: "We prioritize all decision-making towards the stated goals. If a particular choice doesn't move us closer, we reconsider."
+    text: "We prioritize all decision-making toward the stated goals. If a particular choice doesn't move us closer, we reconsider."
   - title: 'We are cautious technologists.'
     text: "We love technology and don't shy away from new tools, new methods, or new styles. But we understand what works, why it works, what's a risk worth taking, and what's not. Our guidance leans toward proven, flexible solutions."
   - title: 'We are honest with ourselves, and with you.'

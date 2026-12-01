@@ -35,6 +35,6 @@ sitemap:
   priority: '0.8'
 ---
 
-We work with small businesses that want to grow and scale with them.
+We work with small businesses that want to grow, and we scale with them.
 
 We work on retainer or per project, and take on a limited number of clients at a time so each one gets the proper attention. Some hire us for a single project, others have us guiding every technology decision, but our strongest client relationships involve a bit of each.

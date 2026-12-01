@@ -26,7 +26,7 @@ We kept the parts that work well, so it only had to be great at the little thing
 	{% imageFigure './_src/images/rssreader/iphone18pro/feed-dark.png', 'The feed on iPhone in dark mode', 'fit', 'lazy', '(min-width: 48rem) 14rem, 50vw', '&hellip;and dark.' %}
 </div>
 
-Then we built the details we'd always wanted. Scroll past an unread article and it gets a grey ring: still unread, but you've seen it go by. It stays unread until you open it or mark it read, and the rings sync across all our devices.
+Then we built the details we'd always wanted. Scroll past an unread article and it gets a gray ring: still unread, but you've seen it go by. It stays unread until you open it or mark it read, and the rings sync across all our devices.
 
 An AI Summary button summarizes the article you're reading using Apple's on-device model, so it runs on the device, not on someone else's server. One tap saves any article to a bookmark manager.
 

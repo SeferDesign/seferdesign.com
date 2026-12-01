@@ -41,6 +41,11 @@
 
 }
 
+// <picture> only wraps the <img>; it shouldn't add an inline box (and a gap) of its own.
+picture {
+	display: contents;
+}
+
 .svg-dump {
 	display: none;
 }
