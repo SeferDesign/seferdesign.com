@@ -113,6 +113,8 @@
 
 	&__link {
 		justify-self: start;
+		padding-block: 0.375rem;
+		margin-block: -0.375rem;
 		color: var(--site-inverse-ink);
 		text-decoration: underline;
 		text-underline-offset: 5px;

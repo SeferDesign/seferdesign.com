@@ -14,7 +14,13 @@
 	function setOpen(open) {
 		document.body.classList.toggle(openClass, open);
 		toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-		toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+		// The page behind the full-screen menu must not be reachable by keyboard or screen reader.
+		['main', '.site-footer', '.skip-link'].forEach(function(selector) {
+			var el = document.querySelector(selector);
+			if (el) {
+				el.inert = open;
+			}
+		});
 		if (open) {
 			window.scrollTo(0, 0);
 		}

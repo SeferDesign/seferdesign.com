@@ -81,6 +81,9 @@
 	}
 
 	&__back {
+		display: inline-block;
+		padding-block: 0.375rem;
+		margin-block: -0.375rem;
 		color: var(--site-ink-muted);
 		font-size: 0.9375rem;
 		text-decoration: none;

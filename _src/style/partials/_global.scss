@@ -51,6 +51,24 @@ body {
 	font-family: var(--font-family-main);
 }
 
+// Skip decorative motion and cross-page transitions for people who ask for less.
+@media (prefers-reduced-motion: reduce) {
+
+	@view-transition {
+		navigation: none;
+	}
+
+	*,
+	*:before,
+	*:after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+	}
+
+}
+
 ::selection {
 	color: var(--color-white);
 	background: var(--color-grey);
