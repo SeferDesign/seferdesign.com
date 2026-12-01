@@ -182,9 +182,9 @@ main:focus {
 
 	ul a {
 
+		position: relative;
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
 		padding-block: 0.5rem;
 		color: var(--site-ink-muted);
 		font-weight: variables.$font-weight-boldish;
@@ -198,6 +198,11 @@ main:focus {
 		&:before {
 			content: '';
 			display: none;
+			// Out of flow, so the active dot doesn't shift the menu items.
+			position: absolute;
+			top: 50%;
+			right: calc(100% + 0.5rem);
+			transform: translateY(-50%);
 			width: 0.375rem;
 			height: 0.375rem;
 			border-radius: 50%;
@@ -318,6 +323,8 @@ main:focus {
 
 			&:before {
 				content: counter(site-menu, decimal-leading-zero);
+				position: static;
+				transform: none;
 				display: block;
 				flex: none;
 				width: 1.25rem;
