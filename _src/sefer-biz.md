@@ -7,7 +7,7 @@ description: "The internal tool we use to run our own business: clients, invoice
 tags:
   - caseStudy
 featuredImage: ./_src/images/biz/dashboard.png
-featuredImageAlt: 'The Sefer Biz overview: outstanding balance, this month and this year against goals, a five-month revenue chart, and recent invoices'
+featuredImageAlt: 'The Sefer Biz overview: a triage panel of items needing attention, outstanding balance, this month and this year against goals, a five-month revenue chart, and recent invoices'
 featuredCaption: 'The overview: Shown with sample data!'
 githubUrl: 'https://github.com/SeferDesign/biz'
 ---
