@@ -22,7 +22,7 @@ How the studio works: it focuses on simple, clear outcomes, acts as a cautious t
 
 Tools the studio built for itself.
 
-- [Sefer Biz](https://seferdesign.com/sefer-biz/): How Sefer Design Co. built Sefer Biz, a custom internal tool for clients, invoices, and expenses that works the way we do and plugs into AI tools.
+- [Sefer Biz](https://seferdesign.com/sefer-biz/): How Sefer Design Co. built Sefer Biz, a custom internal tool for clients, invoices, time, and expenses that works the way we do and plugs into AI tools.
 - [RSS Reader](https://seferdesign.com/rss-reader/): How Sefer Design Co. built a native iPhone, iPad, and Mac news reader that works exactly the way we want, with no algorithmic feed to distract us.
 
 ## Optional
