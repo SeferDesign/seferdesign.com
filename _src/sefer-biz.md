@@ -2,8 +2,8 @@
 layout: case-study
 title: 'Sefer Biz'
 seoTitle: "Sefer Biz: Custom Internal Business Tool Case Study"
-metaDescription: "How Sefer Design Co. built Sefer Biz, a custom internal tool for clients, invoices, and expenses that works the way we do and plugs into AI tools."
-description: "The internal tool we use to run our own business: clients, invoices, vendors, expenses, and yearly numbers, all handled the way we actually work."
+metaDescription: "How Sefer Design Co. built Sefer Biz, a custom internal tool for clients, invoices, time, and expenses that works the way we do and plugs into AI tools."
+description: "The internal tool we use to run our own business: clients, invoices, time, vendors, expenses, and yearly numbers, all handled the way we actually work."
 tags:
   - caseStudy
 featuredImage: ./_src/images/biz/dashboard.png
@@ -22,7 +22,7 @@ Most firms have to track the same things: who the customers are, what's been inv
 
 We're the only customer, which means everything in it exists because we need it, without distractions or cruft that we don't use.
 
-Invoices are built from reusable templates, turned into PDFs, and emailed straight from the tool. Clients can pay online through a link, and the payment lands on the invoice without anyone retyping it. Expenses can be entered in bulk, or set to repeat on a schedule so the regular ones record themselves.
+Invoices are built from reusable templates, turned into PDFs, and emailed straight from the tool. Clients can pay online through a link, and the payment lands on the invoice without anyone retyping it. Expenses can be entered in bulk, or set to repeat on a schedule so the regular ones record themselves. Hours can be tracked against each client too, right from the app or command line.
 
 <div class="grid-figures">
 	{% imageFigure './_src/images/biz/invoices.png', 'The invoice list, with each invoice\'s status, paid date, and amount', '', 'lazy', '(min-width: 48rem) 22rem, 100vw', 'Every invoice, with its status and paid date.' %}
