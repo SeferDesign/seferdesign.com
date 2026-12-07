@@ -22,7 +22,7 @@ Most firms have to track the same things: who the customers are, what's been inv
 
 We're the only customer, which means everything in it exists because we need it, without distractions or cruft that we don't use.
 
-Invoices are built from reusable templates, turned into PDFs, and emailed straight from the tool. Clients can pay online through a link, and the payment lands on the invoice without anyone retyping it. Expenses can be entered in bulk, or set to repeat on a schedule so the regular ones record themselves. Hours can be tracked against each client too, right from the app or command line.
+Invoices are built from reusable templates, turned into PDFs, and emailed straight from the tool. Clients can pay online through a link, and the payment lands on the invoice without anyone retyping it. Expenses can be entered in bulk, or set to repeat on a schedule so the regular ones record themselves. Hours can be tracked against each client too. All of it can be done whichever way is most convenient: the web, the command line, or the native iPhone and Mac apps. It plugs straight into AI tools too, so even more of the routine can be automated.
 
 <div class="grid-figures">
 	{% imageFigure './_src/images/biz/invoices.png', 'The invoice list, with each invoice\'s status, paid date, and amount', '', 'lazy', '(min-width: 48rem) 22rem, 100vw', 'Every invoice, with its status and paid date.' %}
@@ -30,8 +30,6 @@ Invoices are built from reusable templates, turned into PDFs, and emailed straig
 </div>
 
 {% imageFigure './_src/images/biz/year.png', 'The 2026 year view: paid income, expenses, net income, a monthly chart against goals, and quarterly tax estimates', '', 'lazy', '(min-width: 70rem) 45rem, 100vw', 'Each year gets its own totals, a monthly chart against goals, and quarterly tax estimates.' %}
-
-It's also built so AI tools can plug in directly, which lets us automate even more of the routine.
 
 ## The result
 
