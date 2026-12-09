@@ -31,11 +31,6 @@ Then we built the details we'd always wanted. Scroll past an unread article and 
 
 An AI Summary button summarizes the article you're reading using Apple's on-device model, so it runs on the device, not on someone else's server. One tap saves any article to a bookmark manager.
 
-<div class="grid-figures grid-figures--phones">
-	{% imageFigure './_src/images/rssreader/iphone18pro/article-reader.png', 'An article in reader view on iPhone', '', 'lazy', '(min-width: 48rem) 14rem, 50vw', 'Reader view, stripped down to the text.' %}
-	{% imageFigure './_src/images/rssreader/iphone18pro/article-web.png', 'The same article as the original web page', '', 'lazy', '(min-width: 48rem) 14rem, 50vw', 'Or the original page, one tap away.' %}
-</div>
-
 ## The result
 
 The biggest payoff is focus. We keep up with the news that matters most to us, without ever opening a social media app, so there's no algorithmic feed to distract us or pull us away. We pick the sources, and that's all we see, in the order they are published.
