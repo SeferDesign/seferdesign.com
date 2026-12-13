@@ -14,14 +14,9 @@
 	&__head {
 
 		@include mixins.inner;
-		display: grid;
-		gap: 2rem;
 		padding-block: 3rem 2.5rem;
 
 		@include mixins.mq('desktop') {
-			grid-template-columns: 1fr auto;
-			column-gap: 4rem;
-			align-items: end;
 			padding-block: 5rem 4.5rem;
 		}
 
@@ -44,20 +39,6 @@
 		@include mixins.mq('desktop') {
 			margin-top: 2rem;
 		}
-	}
-
-	&__badge {
-		justify-self: start;
-
-		@include mixins.mq('desktop') {
-			justify-self: end;
-		}
-	}
-
-	&__badge-image {
-		display: block;
-		width: auto;
-		height: 3.5rem;
 	}
 
 	&__hero {
@@ -102,10 +83,6 @@
 			height: auto;
 		}
 
-	}
-
-	&__closing {
-		margin-top: 5rem;
 	}
 
 }
