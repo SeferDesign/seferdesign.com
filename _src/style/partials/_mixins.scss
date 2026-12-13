@@ -21,3 +21,19 @@
 	width: min(calc(100% - 2 * var(--site-gutter)), var(--site-width));
 	margin-inline: auto;
 }
+
+// Larger muted paragraph under a page title.
+@mixin lead {
+	color: var(--color-text-muted);
+	font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+	line-height: 1.5;
+}
+
+// Muted paragraph under a section heading.
+@mixin section-intro {
+	margin-top: 1rem;
+	max-width: 42.5rem;
+	color: var(--color-text-muted);
+	font-size: 1.1875rem;
+	line-height: 1.5;
+}
