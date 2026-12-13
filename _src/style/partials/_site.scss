@@ -1,42 +1,21 @@
 @use "mixins";
 @use "variables";
 
-// Site shell: wrapper variables, buttons, header, mobile menu, call to action
+// Site shell: layout variables, buttons, header, mobile menu, call to action
 // and footer. Everything is scoped under .site.
 
 .site {
 
 	--site-width: 70rem;
 	--site-gutter: var(--site-gap);
-	--site-ink: var(--color-black-off);
-	--site-ink-muted: #555;
-	--site-line: #d4d4d4;
-	--site-panel: #f3f3f3;
-	--site-accent: var(--color-black-off);
-	--site-accent-ink: #fff;
-	--site-inverse: var(--color-black-off);
-	--site-inverse-ink: #fff;
-	--site-inverse-muted: #a8a8a8;
 	--site-radius: 0.875rem;
 	--site-section-space: 4.5rem;
 	--site-header-height: 4.5rem;
-
-	@media (prefers-color-scheme: dark) {
-		--site-ink: #fff;
-		--site-ink-muted: #a8a8a8;
-		--site-line: #333;
-		--site-panel: #1c1c1c;
-		--site-accent: #fff;
-		--site-accent-ink: var(--color-black-off);
-		--site-inverse: #000;
-	}
 
 	@include mixins.mq('desktop') {
 		--site-gutter: 3rem;
 		--site-section-space: 7rem;
 	}
-
-	color: var(--site-ink);
 
 	// :where() keeps the reset at zero specificity so component rules can override it.
 	:where(h1, h2, h3, p, ul, ol, blockquote) {
@@ -51,7 +30,7 @@
 	// Ink-coloured so the ring shows on filled buttons too (their text colour matches the page).
 	a:focus-visible,
 	button:focus-visible {
-		outline: 2px solid var(--site-ink);
+		outline: 2px solid var(--color-text);
 		outline-offset: 4px;
 	}
 
@@ -91,10 +70,10 @@ main:focus {
 	align-items: center;
 	gap: 0.75rem;
 	padding: 1rem 1.625rem;
-	border: 1.5px solid var(--site-accent);
+	border: 1.5px solid var(--color-text);
 	border-radius: 999px;
-	background: var(--site-accent);
-	color: var(--site-accent-ink);
+	background: var(--color-text);
+	color: var(--color-background);
 	font-size: 1rem;
 	font-weight: variables.$font-weight-bold;
 	letter-spacing: -0.01em;
@@ -117,8 +96,8 @@ main:focus {
 
 	&--ghost {
 		background: transparent;
-		color: var(--site-ink);
-		border-color: var(--site-ink);
+		color: var(--color-text);
+		border-color: var(--color-text);
 	}
 
 }
@@ -143,7 +122,7 @@ main:focus {
 		display: block;
 		padding-block: 0.375rem;
 		margin-block: -0.375rem;
-		color: var(--site-ink);
+		color: var(--color-text);
 	}
 
 }
@@ -153,7 +132,7 @@ main:focus {
 	display: block;
 	width: 10.9rem;
 	height: 1.625rem;
-	color: var(--site-ink);
+	color: var(--color-text);
 
 	&--small {
 		width: 7.5rem;
@@ -163,12 +142,6 @@ main:focus {
 }
 
 .site-nav {
-
-	// Reset the global nav rules; this nav sits beside the logo, not centered.
-	padding: 0;
-	width: auto;
-	background: transparent;
-	font-size: 1rem;
 
 	ul {
 		display: flex;
@@ -186,13 +159,13 @@ main:focus {
 		display: inline-flex;
 		align-items: center;
 		padding-block: 0.5rem;
-		color: var(--site-ink-muted);
+		color: var(--color-text-muted);
 		font-weight: variables.$font-weight-boldish;
 		text-decoration: none;
 		transition: color var(--transition-speed);
 
 		&:hover {
-			color: var(--site-ink);
+			color: var(--color-text);
 		}
 
 		&:before {
@@ -206,14 +179,14 @@ main:focus {
 			width: 0.375rem;
 			height: 0.375rem;
 			border-radius: 50%;
-			background: var(--site-ink);
+			background: var(--color-text);
 		}
 
 	}
 
 	a[aria-current="page"] {
 
-		color: var(--site-ink);
+		color: var(--color-text);
 
 		&:before {
 			display: block;
@@ -242,7 +215,7 @@ main:focus {
 	justify-content: center;
 	border: 0;
 	background: none;
-	color: var(--site-ink);
+	color: var(--color-text);
 	cursor: pointer;
 
 	&__close {
@@ -302,10 +275,10 @@ main:focus {
 		li {
 
 			counter-increment: site-menu;
-			border-top: 1px solid var(--site-line);
+			border-top: 1px solid var(--color-line);
 
 			&:last-child {
-				border-bottom: 1px solid var(--site-line);
+				border-bottom: 1px solid var(--color-line);
 			}
 
 		}
@@ -315,7 +288,7 @@ main:focus {
 			align-items: baseline;
 			gap: 1rem;
 			padding-block: 1.25rem;
-			color: var(--site-ink-muted);
+			color: var(--color-text-muted);
 			font-size: 2.5rem;
 			font-weight: variables.$font-weight-bold;
 			letter-spacing: -0.035em;
@@ -331,7 +304,7 @@ main:focus {
 				height: auto;
 				border-radius: 0;
 				background: none;
-				color: var(--site-ink-muted);
+				color: var(--color-text-muted);
 				font-size: 0.8125rem;
 				font-weight: variables.$font-weight-boldish;
 				letter-spacing: 0.02em;
@@ -341,13 +314,13 @@ main:focus {
 			&:hover,
 			&:active,
 			&:focus-visible {
-				color: var(--site-ink);
+				color: var(--color-text);
 			}
 
 		}
 
 		ul a[aria-current="page"] {
-			color: var(--site-ink);
+			color: var(--color-text);
 		}
 
 	}
@@ -369,7 +342,7 @@ main:focus {
 		}
 
 		p {
-			color: var(--site-ink-muted);
+			color: var(--color-text-muted);
 			font-size: 0.8125rem;
 			letter-spacing: 0.02em;
 		}
@@ -403,7 +376,7 @@ main:focus {
 	gap: 2rem 3rem;
 	margin-bottom: 4rem;
 	padding: 2.5rem 1.75rem;
-	background: var(--site-panel);
+	background: var(--color-panel);
 	border-radius: var(--site-radius);
 
 	// On phones the band runs edge to edge, so it has no side margin and no
@@ -424,7 +397,7 @@ main:focus {
 	p {
 		margin-top: 1rem;
 		max-width: 32.5rem;
-		color: var(--site-ink-muted);
+		color: var(--color-text-muted);
 		font-size: clamp(1.125rem, 2.2vw, 1.375rem);
 		line-height: 1.45;
 	}
@@ -442,14 +415,14 @@ main:focus {
 	justify-content: space-between;
 	gap: 1.25rem 2rem;
 	padding-bottom: 3rem;
-	color: var(--site-ink-muted);
+	color: var(--color-text-muted);
 	font-size: 0.875rem;
 
 	&__logo {
 		display: block;
 		padding-block: 0.375rem;
 		margin-block: -0.375rem;
-		color: var(--site-ink);
+		color: var(--color-text);
 	}
 
 	&__links {
@@ -465,7 +438,7 @@ main:focus {
 			text-decoration: none;
 
 			&:hover {
-				color: var(--site-ink);
+				color: var(--color-text);
 			}
 		}
 	}
