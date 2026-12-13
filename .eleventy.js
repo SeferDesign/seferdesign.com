@@ -70,18 +70,25 @@ export default (eleventyConfig) => {
 	eleventyConfig.addPassthroughCopy({ '_src/fonts': '/dist/fonts' });
 	eleventyConfig.addWatchTarget('_src/style');
 	eleventyConfig.addWatchTarget('_src/scripts');
-	eleventyConfig.addFilter('sass', function(sassFilePath) {
-		return sass.compile(sassFilePath, {
-			style: process.env.ELEVENTY_ENV == 'development' ? 'expanded' : 'compressed',
-			sourceMap: process.env.ELEVENTY_ENV == 'development' ? true : false
-		}).css.toString();
-	});
-	eleventyConfig.addFilter('js', async function(jsFilePath) {
-		return esbuild.transformSync(fs.readFileSync(jsFilePath, 'utf8'), {
-			minify: process.env.ELEVENTY_ENV == 'development' ? false : true,
-			loader: 'js'
-		}).code;
-	});
+	// Eleventy sets ELEVENTY_RUN_MODE to build, serve or watch. Compiling per page
+	// would repeat identical work, so each file is compiled once per (re)build.
+	const compiled = new Map();
+	const memoize = (path, compile) => {
+		if (!compiled.has(path)) {
+			compiled.set(path, compile());
+		}
+		return compiled.get(path);
+	};
+	eleventyConfig.on('eleventy.before', () => compiled.clear());
+	const isDevelopment = () => process.env.ELEVENTY_RUN_MODE !== 'build';
+	eleventyConfig.addFilter('sass', (sassFilePath) => memoize(sassFilePath, () => sass.compile(sassFilePath, {
+		style: isDevelopment() ? 'expanded' : 'compressed',
+		sourceMap: isDevelopment()
+	}).css.toString()));
+	eleventyConfig.addFilter('js', (jsFilePath) => memoize(jsFilePath, () => esbuild.transformSync(fs.readFileSync(jsFilePath, 'utf8'), {
+		minify: !isDevelopment(),
+		loader: 'js'
+	}).code));
 
 	eleventyConfig.addCollection('activePages', function(collectionsApi) {
 		return collectionsApi.getAll().filter(function(item) {
