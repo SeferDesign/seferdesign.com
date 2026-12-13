@@ -13,8 +13,6 @@ options:
     value: 'Schedule a call'
     hint: 'Pick a time that works for you.'
     url: '/book/introductory-call/'
-sitemap:
-  priority: '0.8'
 ---
 
 The single most valuable offering we provide is clear, concise communication. We value your time and look forward to learning about your business.

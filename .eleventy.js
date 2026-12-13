@@ -50,8 +50,7 @@ async function imageFigureShortcode(src, alt, caption = null, sizes = FIGURE_SIZ
 	</figure>`;
 }
 
-// URL, width and height of a 1200px-wide social-share image for a page, joined
-// by "|" so Liquid can split it. Used for per-page og:image / twitter:image.
+// URL of a 1200px-wide social-share image for a page (og:image / twitter:image).
 async function socialImageShortcode(src) {
 	const metadata = await Image(src, {
 		widths: [1200],
@@ -59,8 +58,7 @@ async function socialImageShortcode(src) {
 		outputDir: './_site/dist/images/',
 		urlPath: '/dist/images/'
 	});
-	const file = metadata.jpeg[0];
-	return `${file.url}|${file.width}|${file.height}`;
+	return metadata.jpeg[0].url;
 }
 
 export default (eleventyConfig) => {

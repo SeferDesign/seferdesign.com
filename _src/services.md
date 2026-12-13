@@ -31,8 +31,6 @@ cta:
   heading: 'Not sure which fits?'
   text: "Tell us what you're trying to accomplish and we'll point you in the right direction."
   label: 'Get in touch'
-sitemap:
-  priority: '0.8'
 ---
 
 We work with small businesses that want to grow, and we scale with them.
