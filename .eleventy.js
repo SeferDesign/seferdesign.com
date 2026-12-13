@@ -38,16 +38,13 @@ async function imageShortcode(src, alt, klass = '', loading = 'lazy', sizes = nu
 	}), attributes);
 }
 
-async function imageFigureShortcode(src, alt, klass = '', loading = 'lazy', sizes = null, caption = null) {
-	const classTokens = (klass || '').split(/\s+/).filter(Boolean);
-	const divClassTokens = classTokens.filter((token) => token === 'ipad');
-	const imageClassTokens = classTokens.filter((token) => token !== 'ipad');
-	const divClassAttr = divClassTokens.length ? ` class="${divClassTokens.join(' ')}"` : '';
-	const imageKlass = imageClassTokens.join(' ');
+// The "sizes" that most figures use: a reading column on desktop, wider on phones.
+const FIGURE_SIZES = '(min-width: 70rem) 45rem, (min-width: 48rem) 60vw, 100vw';
 
+async function imageFigureShortcode(src, alt, caption = null, sizes = FIGURE_SIZES) {
 	return `<figure>
-		<div${divClassAttr}>
-			${await imageShortcode(src, alt, imageKlass, loading, sizes, true)}
+		<div>
+			${await imageShortcode(src, alt, '', 'lazy', sizes, true)}
 		</div>
 		${caption ? `<figcaption>${caption}</figcaption>` : ''}
 	</figure>`;

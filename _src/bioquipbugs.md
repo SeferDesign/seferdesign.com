@@ -15,7 +15,7 @@ featuredCaption: 'New bioquipbugs.com Home Page'
 
 In early 2022, Royce Cumming was offered an opportunity he couldn't pass up. BioQuip Products Inc. was shuttered. This left the future of its subsidiary, BioQuipBugs, the largest online bug retailer, uncertain. As a passionate entomologist and bug expert, Royce jumped at the chance to purchase and take over this unique business. Upon taking the reins, he prioritized a complete overhaul of the company's website. With customers all over the globe, he knew how vital it was to have a modern, easy-to-use e-commerce system.
 
-{% imageFigure featuredImage, featuredImageAlt, '', 'lazy', '(min-width: 70rem) 45rem, (min-width: 48rem) 60vw, 100vw', featuredCaption %}
+{% imageFigure featuredImage, featuredImageAlt, featuredCaption %}
 
 ## The starting point
 
@@ -25,8 +25,8 @@ While surveying the competitive landscape, Royce found others he admired but rea
 2. the aesthetic design was stale and not in line with modern standards.
 
 <div class="grid-figures">
-	{% imageFigure './_src/images/case-studies/bqb-old-home.jpg', 'Old BQB Home Page', 'ipad', 'lazy', '(min-width: 48rem) 22rem, 100vw', 'Old bioquipbugs.com Home Page' %}
-	{% imageFigure './_src/images/case-studies/bqb-old-text.jpg', 'Old BQB Text Page', 'ipad', 'lazy', '(min-width: 48rem) 22rem, 100vw', 'Old bioquipbugs.com text-heavy page' %}
+	{% imageFigure './_src/images/case-studies/bqb-old-home.jpg', 'Old BQB Home Page', 'Old bioquipbugs.com Home Page', '(min-width: 48rem) 22rem, 100vw' %}
+	{% imageFigure './_src/images/case-studies/bqb-old-text.jpg', 'Old BQB Text Page', 'Old bioquipbugs.com text-heavy page', '(min-width: 48rem) 22rem, 100vw' %}
 </div>
 
 The existing site was loosely functional but seemed to have been designed twenty years earlier. It likely hadn't been touched since! In line with [our philosophy](/philosophy/), Royce agreed that the simplicity needed to remain. We would focus on creating a beautiful aesthetic layer while enhancing critical features.
@@ -41,11 +41,11 @@ The existing site was loosely functional but seemed to have been designed twenty
 After a thorough design process with [scientific illustrator Liz Sisk](https://www.lizsiskillustration.com/), we moved forward with a dark, almost forest-like aesthetic. Dark websites present their own challenges. It can be difficult to blend a color scheme on a dark background and keep text clear and readable. In this case, the approach was necessary to highlight the **incredible** macro bug photography Royce provided. In the final design, we settled on a dark feel for shopping-related pages and a softer look for information-heavy areas of the site.
 
 <div class="grid-figures">
-	{% imageFigure './_src/images/case-studies/bqb-history.jpg', 'BQB History', 'ipad', 'lazy', '(min-width: 48rem) 22rem, 100vw', 'History timeline' %}
-	{% imageFigure './_src/images/case-studies/bqb-shop.jpg', 'BQB Shop', 'ipad', 'lazy', '(min-width: 48rem) 22rem, 100vw', 'Shopping categories' %}
+	{% imageFigure './_src/images/case-studies/bqb-history.jpg', 'BQB History', 'History timeline', '(min-width: 48rem) 22rem, 100vw' %}
+	{% imageFigure './_src/images/case-studies/bqb-shop.jpg', 'BQB Shop', 'Shopping categories', '(min-width: 48rem) 22rem, 100vw' %}
 </div>
 
-{% imageFigure './_src/images/case-studies/bqb-butterfly.jpg', 'Butterfly', '', 'lazy', '(min-width: 70rem) 45rem, (min-width: 48rem) 60vw, 100vw', 'An example of Royce\'s incredible macro bug photography' %}
+{% imageFigure './_src/images/case-studies/bqb-butterfly.jpg', 'Butterfly', 'An example of Royce\'s incredible macro bug photography' %}
 
 ## The data
 
