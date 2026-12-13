@@ -142,7 +142,7 @@
 		align-items: start;
 		margin-top: 2.5rem;
 
-		@include mixins.mq(variables.$screen-sm) {
+		@include mixins.mq() {
 			grid-template-columns: 1fr 1fr;
 		}
 
