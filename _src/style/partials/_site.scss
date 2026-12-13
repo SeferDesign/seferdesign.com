@@ -198,7 +198,7 @@ main:focus {
 
 // ---- Mobile menu ------------------------------------------------------
 // Below the desktop breakpoint (with JS) the header becomes logo + toggle and
-// the nav turns into a full-screen panel. Without JS the links simply wrap.
+// the nav turns into a full-screen panel.
 
 .site-menu-toggle,
 .site-nav__extra {
@@ -224,127 +224,135 @@ main:focus {
 
 }
 
+// The toggle's aria-expanded is the single source of truth for "menu is open".
+$menu-open: 'body:has(.site-menu-toggle[aria-expanded="true"])';
+
 @include mixins.mq('mobile') {
 
-	.js .site-header {
-		flex-wrap: nowrap;
-		min-height: var(--site-header-height);
-		padding-block: 0;
-	}
+	// Without scripting the links simply wrap in the header.
+	@media (scripting: enabled) {
 
-	.js .site-logo {
-		width: 9.22rem;
-		height: 1.375rem;
-	}
-
-	.js .site-menu-toggle {
-		display: inline-flex;
-	}
-
-	.site-menu-open {
-
-		overflow: hidden;
-
-		.site-menu-toggle__open {
-			display: none;
+		.site-header {
+			flex-wrap: nowrap;
+			min-height: var(--site-header-height);
+			padding-block: 0;
 		}
 
-		.site-menu-toggle__close {
-			display: block;
+		.site-logo {
+			width: 9.22rem;
+			height: 1.375rem;
 		}
 
-	}
-
-	.js .site-nav {
-
-		position: fixed;
-		z-index: 90;
-		inset: var(--site-header-height) 0 0 0;
-		display: none;
-		flex-direction: column;
-		padding: 1.5rem var(--site-gutter) 2.5rem;
-		overflow-y: auto;
-		background: var(--color-background);
-		counter-reset: site-menu;
-
-		ul {
-			display: block;
-			margin-top: 0.5rem;
+		.site-menu-toggle {
+			display: inline-flex;
 		}
 
-		li {
+		#{$menu-open} {
 
-			counter-increment: site-menu;
-			border-top: 1px solid var(--color-line);
+			overflow: hidden;
 
-			&:last-child {
-				border-bottom: 1px solid var(--color-line);
+			.site-menu-toggle__open {
+				display: none;
 			}
 
-		}
-
-		ul a {
-
-			align-items: baseline;
-			gap: 1rem;
-			padding-block: 1.25rem;
-			color: var(--color-text-muted);
-			font-size: 2.5rem;
-			font-weight: variables.$font-weight-bold;
-			letter-spacing: -0.035em;
-			line-height: 1.1;
-
-			&:before {
-				content: counter(site-menu, decimal-leading-zero);
-				position: static;
-				transform: none;
+			.site-menu-toggle__close {
 				display: block;
-				flex: none;
-				width: 1.25rem;
-				height: auto;
-				border-radius: 0;
-				background: none;
-				color: var(--color-text-muted);
-				font-size: 0.8125rem;
-				font-weight: variables.$font-weight-boldish;
-				letter-spacing: 0.02em;
-				line-height: 1;
 			}
 
-			&:hover,
-			&:active,
-			&:focus-visible {
+		}
+
+		.site-nav {
+
+			position: fixed;
+			z-index: 90;
+			inset: var(--site-header-height) 0 0 0;
+			display: none;
+			flex-direction: column;
+			padding: 1.5rem var(--site-gutter) 2.5rem;
+			overflow-y: auto;
+			background: var(--color-background);
+			counter-reset: site-menu;
+
+			ul {
+				display: block;
+				margin-top: 0.5rem;
+			}
+
+			li {
+
+				counter-increment: site-menu;
+				border-top: 1px solid var(--color-line);
+
+				&:last-child {
+					border-bottom: 1px solid var(--color-line);
+				}
+
+			}
+
+			ul a {
+
+				align-items: baseline;
+				gap: 1rem;
+				padding-block: 1.25rem;
+				color: var(--color-text-muted);
+				font-size: 2.5rem;
+				font-weight: variables.$font-weight-bold;
+				letter-spacing: -0.035em;
+				line-height: 1.1;
+
+				&:before {
+					content: counter(site-menu, decimal-leading-zero);
+					position: static;
+					transform: none;
+					display: block;
+					flex: none;
+					width: 1.25rem;
+					height: auto;
+					border-radius: 0;
+					background: none;
+					color: var(--color-text-muted);
+					font-size: 0.8125rem;
+					font-weight: variables.$font-weight-boldish;
+					letter-spacing: 0.02em;
+					line-height: 1;
+				}
+
+				&:hover,
+				&:active,
+				&:focus-visible {
+					color: var(--color-text);
+				}
+
+			}
+
+			ul a[aria-current="page"] {
 				color: var(--color-text);
 			}
 
 		}
 
-		ul a[aria-current="page"] {
-			color: var(--color-text);
+		#{$menu-open} .site-nav {
+			display: flex;
 		}
 
-	}
+		.site-nav__extra {
 
-	.site-menu-open .site-nav {
-		display: flex;
-	}
+			display: flex;
+			flex-direction: column;
+			gap: 1.25rem;
+			margin-top: auto;
+			padding-top: 1.5rem;
 
-	.js .site-nav__extra {
+			.button {
+				justify-content: flex-start;
+			}
 
-		display: flex;
-		flex-direction: column;
-		gap: 1.25rem;
-		margin-top: auto;
-		padding-top: 1.5rem;
+			p {
+				color: var(--color-text-muted);
+				font-size: 0.8125rem;
+				letter-spacing: 0.02em;
+			}
 
-		.button {
-			justify-content: flex-start;
-		}
-
-		p {
-			color: var(--color-text-muted);
-			font-size: 0.8125rem;
-			letter-spacing: 0.02em;
 		}
 
 	}

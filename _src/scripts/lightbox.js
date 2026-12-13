@@ -19,25 +19,6 @@
 	var caption = dialog.querySelector('figcaption');
 	var opener = null;
 
-	// The widest version available, in case a figure has no dedicated large copy.
-	function widestSource(image) {
-		if (image.dataset.full) {
-			return image.dataset.full;
-		}
-		var picture = image.closest('picture');
-		var source = picture && picture.querySelector('source[type="image/webp"]');
-		var srcset = (source || image).getAttribute('srcset') || '';
-		var best = { width: 0, url: image.currentSrc || image.src };
-		srcset.split(',').forEach(function(candidate) {
-			var parts = candidate.trim().split(/\s+/);
-			var width = parseInt(parts[1], 10) || 0;
-			if (width > best.width) {
-				best = { width: width, url: parts[0] };
-			}
-		});
-		return best.url;
-	}
-
 	function open(image, trigger) {
 		var figure = image.closest('figure');
 		var figcaption = figure && figure.querySelector('figcaption');
@@ -50,11 +31,11 @@
 				largeImage.src = sharp.src;
 			}
 		};
-		sharp.src = widestSource(image);
+		// Every figure has a dedicated large copy (see imageShortcode).
+		sharp.src = image.dataset.full || image.currentSrc;
 		caption.textContent = figcaption ? figcaption.textContent.trim() : '';
 		caption.hidden = !caption.textContent;
 		dialog.setAttribute('aria-label', image.alt || 'Enlarged image');
-		document.documentElement.classList.add('lightbox-open');
 		dialog.showModal();
 	}
 
@@ -80,7 +61,6 @@
 	});
 
 	dialog.addEventListener('close', function() {
-		document.documentElement.classList.remove('lightbox-open');
 		largeImage.removeAttribute('src');
 		if (opener) {
 			opener.focus();

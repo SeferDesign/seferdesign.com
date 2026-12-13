@@ -4,15 +4,13 @@
 	if (!toggle) {
 		return;
 	}
-	var openClass = 'site-menu-open';
 	var desktop = window.matchMedia('(min-width: 48rem)');
 
 	function isOpen() {
-		return document.body.classList.contains(openClass);
+		return toggle.getAttribute('aria-expanded') === 'true';
 	}
 
 	function setOpen(open) {
-		document.body.classList.toggle(openClass, open);
 		toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 		// The page behind the full-screen menu must not be reachable by keyboard or screen reader.
 		['main', '.site-footer', '.skip-link'].forEach(function(selector) {
