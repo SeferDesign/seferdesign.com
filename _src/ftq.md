@@ -15,7 +15,7 @@ featuredCaption: 'The Analyze dashboard allows inspectors to quickly identify co
 
 TA Industrial Solutions specializes in maximizing production line efficiency for finishers and metal fabricators. Many of these facilities use legacy techniques that, in modern times, slow the line down and result in frustrating redundancies. When TA saw an opportunity to help their customer base, they asked Sefer Design Co. for assistance.
 
-{% imageFigure featuredImage, featuredImageAlt, '', 'lazy', '(min-width: 70rem) 45rem, (min-width: 48rem) 60vw, 100vw', featuredCaption %}
+{% imageFigure featuredImage, featuredImageAlt, featuredCaption %}
 
 ## The goal
 
@@ -25,7 +25,7 @@ Together, we set out to make a prototype product to fit customers' needs. The go
 
 After a period of brainstorming, we compiled a list of requirements and set out to build. In order to minimize costs and enable the application to be used across an array of device types, we focused on building the initial system as a web application. This meant it could be accessed instantly from any smartphone or tablet without needing any setup. On the factory floor, speed and ease of use are paramount.
 
-{% imageFigure './_src/images/case-studies/ftq-entry.jpg', 'New Entry', 'ipad', 'lazy', '(min-width: 70rem) 45rem, (min-width: 48rem) 60vw, 100vw', 'Inspectors can make new product entries from any smartphone or tablet.' %}
+{% imageFigure './_src/images/case-studies/ftq-entry.jpg', 'New Entry', 'Inspectors can make new product entries from any smartphone or tablet.' %}
 
 ## The result
 

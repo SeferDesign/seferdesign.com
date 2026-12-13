@@ -38,23 +38,19 @@ async function imageShortcode(src, alt, klass = '', loading = 'lazy', sizes = nu
 	}), attributes);
 }
 
-async function imageFigureShortcode(src, alt, klass = '', loading = 'lazy', sizes = null, caption = null) {
-	const classTokens = (klass || '').split(/\s+/).filter(Boolean);
-	const divClassTokens = classTokens.filter((token) => token === 'ipad');
-	const imageClassTokens = classTokens.filter((token) => token !== 'ipad');
-	const divClassAttr = divClassTokens.length ? ` class="${divClassTokens.join(' ')}"` : '';
-	const imageKlass = imageClassTokens.join(' ');
+// The "sizes" that most figures use: a reading column on desktop, wider on phones.
+const FIGURE_SIZES = '(min-width: 70rem) 45rem, (min-width: 48rem) 60vw, 100vw';
 
+async function imageFigureShortcode(src, alt, caption = null, sizes = FIGURE_SIZES) {
 	return `<figure>
-		<div${divClassAttr}>
-			${await imageShortcode(src, alt, imageKlass, loading, sizes, true)}
+		<div>
+			${await imageShortcode(src, alt, '', 'lazy', sizes, true)}
 		</div>
 		${caption ? `<figcaption>${caption}</figcaption>` : ''}
 	</figure>`;
 }
 
-// URL, width and height of a 1200px-wide social-share image for a page, joined
-// by "|" so Liquid can split it. Used for per-page og:image / twitter:image.
+// URL of a 1200px-wide social-share image for a page (og:image / twitter:image).
 async function socialImageShortcode(src) {
 	const metadata = await Image(src, {
 		widths: [1200],
@@ -62,8 +58,7 @@ async function socialImageShortcode(src) {
 		outputDir: './_site/dist/images/',
 		urlPath: '/dist/images/'
 	});
-	const file = metadata.jpeg[0];
-	return `${file.url}|${file.width}|${file.height}`;
+	return metadata.jpeg[0].url;
 }
 
 export default (eleventyConfig) => {
@@ -75,18 +70,25 @@ export default (eleventyConfig) => {
 	eleventyConfig.addPassthroughCopy({ '_src/fonts': '/dist/fonts' });
 	eleventyConfig.addWatchTarget('_src/style');
 	eleventyConfig.addWatchTarget('_src/scripts');
-	eleventyConfig.addFilter('sass', function(sassFilePath) {
-		return sass.compile(sassFilePath, {
-			style: process.env.ELEVENTY_ENV == 'development' ? 'expanded' : 'compressed',
-			sourceMap: process.env.ELEVENTY_ENV == 'development' ? true : false
-		}).css.toString();
-	});
-	eleventyConfig.addFilter('js', async function(jsFilePath) {
-		return esbuild.transformSync(fs.readFileSync(jsFilePath, 'utf8'), {
-			minify: process.env.ELEVENTY_ENV == 'development' ? false : true,
-			loader: 'js'
-		}).code;
-	});
+	// Eleventy sets ELEVENTY_RUN_MODE to build, serve or watch. Compiling per page
+	// would repeat identical work, so each file is compiled once per (re)build.
+	const compiled = new Map();
+	const memoize = (path, compile) => {
+		if (!compiled.has(path)) {
+			compiled.set(path, compile());
+		}
+		return compiled.get(path);
+	};
+	eleventyConfig.on('eleventy.before', () => compiled.clear());
+	const isDevelopment = () => process.env.ELEVENTY_RUN_MODE !== 'build';
+	eleventyConfig.addFilter('sass', (sassFilePath) => memoize(sassFilePath, () => sass.compile(sassFilePath, {
+		style: isDevelopment() ? 'expanded' : 'compressed',
+		sourceMap: isDevelopment()
+	}).css.toString()));
+	eleventyConfig.addFilter('js', (jsFilePath) => memoize(jsFilePath, () => esbuild.transformSync(fs.readFileSync(jsFilePath, 'utf8'), {
+		minify: !isDevelopment(),
+		loader: 'js'
+	}).code));
 
 	eleventyConfig.addCollection('activePages', function(collectionsApi) {
 		return collectionsApi.getAll().filter(function(item) {

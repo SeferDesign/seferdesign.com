@@ -2,8 +2,6 @@
 layout: default
 title: 'Privacy Policy'
 metaDescription: "Privacy policy for the apps and services of Sefer Design Company LLC: what information is collected, how it is used, and your choices."
-legal: true
-bodyClasses: 'legal'
 ---
 
 Sefer Design Company LLC built the apps as Commercial apps. This SERVICE is provided by Sefer Design Company LLC and is intended for use as is.

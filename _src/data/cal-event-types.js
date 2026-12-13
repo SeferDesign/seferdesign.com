@@ -7,7 +7,7 @@ const ONE_HOUR_IN_MS = 60 * 60 * 1000;
 const CACHE_FILE_PATH = path.join('.cache', 'cal-event-types.json');
 
 function isLocalDevelopment() {
-	return process.env.ELEVENTY_ENV === 'development';
+	return process.env.ELEVENTY_RUN_MODE !== 'build';
 }
 
 function readCachedEventTypes() {
@@ -54,7 +54,7 @@ export default async function() {
 
 	if (hasEnvFile && isApiKeyEmpty) {
 		console.warn('CAL_API_KEY is empty in .env. Hidden Cal.com event types may be missing until you set it.');
-	} else if (!apiKey && process.env.ELEVENTY_ENV === 'development') {
+	} else if (!apiKey && isLocalDevelopment()) {
 		console.warn('Fetching Cal.com event types without CAL_API_KEY. Hidden event types may be missing.');
 	}
 

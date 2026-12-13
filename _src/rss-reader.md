@@ -16,15 +16,15 @@ githubUrl: 'https://github.com/rsefer/rssreader'
 
 In an effort to extract ourselves from social media's omnipresent algorithmic feed, we sought to build a news reader that worked differently. Plenty of good ones already existed, but none of them worked *just right* for what mattered to us, and you can't ask an app you don't own to change. The differences were small: what counts as "read," what happens to an article you scroll past, how you save something for later. A thousand paper cuts that added up over time.
 
-{% imageFigure featuredImage, featuredImageAlt, '', 'lazy', '(min-width: 70rem) 45rem, (min-width: 48rem) 60vw, 100vw', featuredCaption %}
+{% imageFigure featuredImage, featuredImageAlt, featuredCaption %}
 
 ## The approach
 
 We kept the parts that work well, so it only had to be great at the little things. It's built with native Apple technology as one app for iPhone, iPad, and Mac, with a two-pane layout and articles that open inline. Articles sync across all our devices seamlessly.
 
 <div class="grid-figures grid-figures--phones">
-	{% imageFigure './_src/images/rssreader/iphone18pro/feed-light.png', 'The feed on iPhone in light mode: articles with thumbnails, sources, and unread dots', '', 'lazy', '(min-width: 48rem) 14rem, 50vw', 'The feed in light mode&hellip;' %}
-	{% imageFigure './_src/images/rssreader/iphone18pro/feed-dark.png', 'The feed on iPhone in dark mode', '', 'lazy', '(min-width: 48rem) 14rem, 50vw', '&hellip;and dark.' %}
+	{% imageFigure './_src/images/rssreader/iphone18pro/feed-light.png', 'The feed on iPhone in light mode: articles with thumbnails, sources, and unread dots', 'The feed in light mode&hellip;', '(min-width: 48rem) 14rem, 50vw' %}
+	{% imageFigure './_src/images/rssreader/iphone18pro/feed-dark.png', 'The feed on iPhone in dark mode', '&hellip;and dark.', '(min-width: 48rem) 14rem, 50vw' %}
 </div>
 
 Then we built the details we'd always wanted. Scroll past an unread article and it gets a gray ring: still unread, but you've seen it go by. It stays unread until you open it or mark it read, and the rings sync across all our devices.

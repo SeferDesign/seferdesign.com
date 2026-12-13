@@ -1,8 +1,6 @@
 ---
 layout: 'home'
 title: 'Home'
-sitemap:
-  priority: '1.0'
 ---
 
 # We're a tech studio located in Chicago.

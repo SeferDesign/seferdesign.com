@@ -7,14 +7,10 @@
 	"openGraph": {
 		"image": {
 			"path": "/open-graph.jpg",
-			"type": "image/jpeg",
-			"width": "1200",
-			"height": "630"
+			"type": "image/jpeg"
 		}
 	},
-	"googleBusinessProfile": {
-		"cid": "8637573688099532953"
-	},
+	"mapsUrl": "https://www.google.com/maps?cid=8637573688099532953",
 	"sameAs": [
 		"https://www.linkedin.com/company/sefer-design",
 		"https://github.com/SeferDesign"

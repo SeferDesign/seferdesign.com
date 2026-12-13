@@ -25,12 +25,10 @@
 				"addressCountry": "US"
 			},
 			"areaServed": "Chicago, IL",
-			{%- if site.googleBusinessProfile.cid %}
-			"hasMap": {{ 'https://www.google.com/maps?cid=' | append: site.googleBusinessProfile.cid | json }},
-			{%- endif %}
+			"hasMap": {{ site.mapsUrl | json }},
 			"sameAs": [
-				{%- for url in site.sameAs %}{{ url | json }}{% unless forloop.last and site.googleBusinessProfile.cid == blank %},{% endunless %}{% endfor %}
-				{%- if site.googleBusinessProfile.cid %}{{ 'https://www.google.com/maps?cid=' | append: site.googleBusinessProfile.cid | json }}{% endif %}
+				{%- for url in site.sameAs %}{{ url | json }},{% endfor %}
+				{{ site.mapsUrl | json }}
 			],
 			"founder": {
 				"@type": "Person",

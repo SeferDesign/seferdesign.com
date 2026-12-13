@@ -16,15 +16,10 @@
 	{%- assign shareTitle = site.title -%}
 {%- endif -%}
 {%- if featuredImage -%}
-	{%- capture socialImageRaw %}{% socialImage featuredImage %}{% endcapture -%}
-	{%- assign socialImageParts = socialImageRaw | split: '|' -%}
-	{%- assign socialImageUrl = site.url | append: socialImageParts[0] -%}
-	{%- assign socialImageWidth = socialImageParts[1] -%}
-	{%- assign socialImageHeight = socialImageParts[2] -%}
+	{%- capture socialImagePath %}{% socialImage featuredImage %}{% endcapture -%}
+	{%- assign socialImageUrl = site.url | append: socialImagePath -%}
 {%- else -%}
 	{%- assign socialImageUrl = site.url | append: site.openGraph.image.path -%}
-	{%- assign socialImageWidth = site.openGraph.image.width -%}
-	{%- assign socialImageHeight = site.openGraph.image.height -%}
 {%- endif -%}
 <title>{{ fullTitle | escape }}</title>
 <meta name="description" content="{{ pageDescription | escape }}" />
@@ -41,8 +36,6 @@
 <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
 <meta property="og:image" content="{{ socialImageUrl }}" />
 <meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:width" content="{{ socialImageWidth }}" />
-<meta property="og:image:height" content="{{ socialImageHeight }}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{{ shareTitle | escape }}" />
 <meta name="twitter:description" content="{{ pageDescription | escape }}" />

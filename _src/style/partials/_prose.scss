@@ -37,23 +37,7 @@
 		line-height: 1.7;
 	}
 
-	p,
-	ul,
-	ol,
-	figure,
-	div {
-
-		& + & {
-			margin-top: 1.5rem;
-		}
-
-	}
-
-	* + p,
-	* + ul,
-	* + ol,
-	* + figure,
-	* + div {
+	> * + * {
 		margin-top: 1.5rem;
 	}
 

@@ -28,7 +28,7 @@
 
 // ---- Viewer -----------------------------------------------------------
 
-html.lightbox-open {
+html:has(.lightbox[open]) {
 	overflow: hidden;
 }
 

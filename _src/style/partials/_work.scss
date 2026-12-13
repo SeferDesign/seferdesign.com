@@ -9,7 +9,7 @@
 .work-index {
 
 	counter-reset: work;
-	border-bottom: 1px solid var(--site-line);
+	border-bottom: 1px solid var(--color-line);
 
 	li {
 		counter-increment: work;
@@ -24,13 +24,13 @@
 	align-items: start;
 	gap: 0.5rem 1rem;
 	padding-block: 1.5rem;
-	border-top: 1px solid var(--site-line);
-	color: var(--site-ink);
+	border-top: 1px solid var(--color-line);
+	color: var(--color-text);
 	text-decoration: none;
 
 	&__number {
 		padding-top: 0.5rem;
-		color: var(--site-ink-muted);
+		color: var(--color-text-muted);
 		font-size: 0.8125rem;
 		letter-spacing: 0.02em;
 
@@ -47,7 +47,7 @@
 	}
 
 	&__title {
-		color: var(--site-ink-muted);
+		color: var(--color-text-muted);
 		font-size: clamp(1.875rem, 6vw, 3rem);
 		font-weight: variables.$font-weight-bold;
 		letter-spacing: -0.035em;
@@ -57,7 +57,7 @@
 
 	&__outcome {
 		grid-column: 2 / -1;
-		color: var(--site-ink-muted);
+		color: var(--color-text-muted);
 		font-size: 1.0625rem;
 		line-height: 1.5;
 		font-weight: 400;
@@ -67,7 +67,7 @@
 		grid-column: 3;
 		grid-row: 1;
 		padding-top: 0.25rem;
-		color: var(--site-ink-muted);
+		color: var(--color-text-muted);
 		font-size: 1.625rem;
 		line-height: 1;
 		transition: transform var(--transition-speed) ease, color var(--transition-speed);
@@ -77,7 +77,7 @@
 	&:focus-visible &__title,
 	&:hover &__arrow,
 	&:focus-visible &__arrow {
-		color: var(--site-ink);
+		color: var(--color-text);
 	}
 
 	&:hover &__arrow,

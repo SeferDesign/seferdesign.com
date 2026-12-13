@@ -15,24 +15,26 @@
 	--font-family-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica', sans-serif;
 	--site-gap: 1.5rem;
 
-	--color-black: #000;
 	--color-black-off: #121212;
 	--color-white: #fff;
-	--color-white-off: #f3f3f3;
-	--color-grey-dark: #555;
 	--color-grey: #777;
-	--color-grey-light: #d4d4d4;
-	--color-grey-lighter: #dbdbdb;
-	--color-grey-lightest: #e0e0e0;
 
 	--color-text: var(--color-black-off);
-	--color-text-alt: var(--color-grey-dark);
+	--color-text-muted: #555;
 	--color-background: var(--color-white);
+	--color-line: #d4d4d4;
+	--color-panel: #f3f3f3;
+	--color-inverse: var(--color-black-off);
+	--color-inverse-text: #fff;
+	--color-inverse-muted: #a8a8a8;
 
 	@media (prefers-color-scheme: dark) {
 		--color-text: var(--color-white);
-		--color-text-alt: var(--color-grey);
+		--color-text-muted: #a8a8a8;
 		--color-background: var(--color-black-off);
+		--color-line: #333;
+		--color-panel: #1c1c1c;
+		--color-inverse: #000;
 	}
 
 	@include mixins.mq('desktop') {

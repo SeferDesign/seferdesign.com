@@ -21,8 +21,6 @@ cta:
   heading: 'Do you have a project in mind?'
   text: "We're excited to hear what challenges you'll throw at us next."
   label: 'Get in touch'
-sitemap:
-  priority: '0.8'
 ---
 
 When we started in this business, the web looked very different than it does today. All these years later, the thing that seems to have the most staying power is the rate of change.
