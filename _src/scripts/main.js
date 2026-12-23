@@ -35,6 +35,13 @@
 		}
 	});
 
+	// Going Back can restore the page from cache with the menu still open.
+	window.addEventListener('pageshow', function(event) {
+		if (event.persisted) {
+			setOpen(false);
+		}
+	});
+
 	desktop.addEventListener('change', function(event) {
 		if (event.matches) {
 			setOpen(false);

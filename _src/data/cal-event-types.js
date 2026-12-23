@@ -4,6 +4,8 @@ import path from 'path';
 const CAL_API_BASE_URL = 'https://api.cal.com/v2';
 const CAL_API_VERSION = '2024-06-14';
 const ONE_HOUR_IN_MS = 60 * 60 * 1000;
+// Linked from the contact page and /meeting/.
+const REQUIRED_SLUGS = ['introductory-call', 'meeting'];
 const CACHE_FILE_PATH = path.join('.cache', 'cal-event-types.json');
 
 function isLocalDevelopment() {
@@ -76,17 +78,24 @@ export default async function() {
 	}
 
 	const json = await response.json();
-	if (!Array.isArray(json?.data)) {
-		return [];
-	}
-
-	const eventTypes = json.data
+	const eventTypes = (Array.isArray(json?.data) ? json.data : [])
 		.filter((eventType) => eventType?.slug)
 		.map((eventType) => ({
 			slug: eventType.slug,
 			title: eventType.title,
 			bookingUrl: eventType.bookingUrl || `https://cal.com/${username}/${eventType.slug}`
 		}));
+
+	// A deploy replaces the whole site, so stop before it drops a linked booking page.
+	const missing = REQUIRED_SLUGS.filter((slug) => !eventTypes.some((eventType) => eventType.slug === slug));
+	if (missing.length) {
+		const message = `Cal.com did not return these event types: ${missing.join(', ')}`;
+		if (!isLocalDevelopment()) {
+			throw new Error(message);
+		}
+		console.warn(message);
+		return eventTypes;
+	}
 
 	writeCachedEventTypes(eventTypes);
 
