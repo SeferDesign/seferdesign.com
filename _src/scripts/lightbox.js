@@ -27,7 +27,8 @@
 		largeImage.alt = image.alt;
 		var sharp = new Image();
 		sharp.onload = function() {
-			if (dialog.open) {
+			// The viewer may have moved on to another image while this one loaded.
+			if (dialog.open && opener === trigger) {
 				largeImage.src = sharp.src;
 			}
 		};
