@@ -1,6 +1,11 @@
 {
 	"items": [
 		{
+			"title": "FlashCut CNC",
+			"outcome": "A clunky, dated website rebuilt to be modern and easy to edit.",
+			"url": "/flashcut/"
+		},
+		{
 			"title": "First Time Quality",
 			"outcome": "From outline and prototype to product, built for inspectors on the factory floor.",
 			"url": "/ftq/"

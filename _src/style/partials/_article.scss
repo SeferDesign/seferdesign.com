@@ -83,6 +83,7 @@
 	& > blockquote + p,
 	& > p + p,
 	& > p + ol,
+	& > p + ul,
 	& > ol + p,
 	& > ul + p {
 		margin-top: 1.5rem;
