@@ -6,7 +6,7 @@ metaDescription: "How Sefer Design Co. replaced the dated, hard-to-edit FlashCut
 description: "We replaced a clunky, dated website with a modern one that FlashCut CNC can actually manage."
 tags:
   - caseStudy
-featuredImage: ./_src/images/case-studies/flashcut-new-home.jpg
+featuredImage: ./_src/images/case-studies/flashcut-new-home-featured.jpg
 featuredImageAlt: 'The new flashcutcnc.com home page'
 featuredCaption: 'The new flashcutcnc.com home page.'
 ---
