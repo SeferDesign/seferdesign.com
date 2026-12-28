@@ -2,8 +2,8 @@
 layout: case-study
 title: 'FlashCut CNC'
 seoTitle: "FlashCut CNC: Website Redesign Case Study"
-metaDescription: "How Sefer Design Co. replaced the dated, hard-to-edit FlashCut CNC website with a modern design and a custom WordPress theme that is simple to manage."
-description: "We replaced a clunky, dated website with a modern one that FlashCut CNC can actually manage."
+metaDescription: "How Sefer Design Co. rebuilt a hard-to-edit FlashCut CNC website for a better look, feel, and performance, and for fast changes from here on."
+description: "Their website had become hard to change. We rebuilt it to look better, run better, and be easy to keep improving."
 tags:
   - caseStudy
 featuredImage: ./_src/images/case-studies/flashcut-new-home-featured.jpg
@@ -17,19 +17,24 @@ featuredCaption: 'The new flashcutcnc.com home page.'
 
 {% imageFigure featuredImage, featuredImageAlt, featuredCaption %}
 
-## The old site
+## Hard to edit
 
-The old site had two problems. It looked dated, with stacked navigation bars, sidebars of buttons, and oversized headings crowding out the content. It was also clunky to manage. It ran on an off-the-shelf theme with years of customizations layered on top:
+The old site looked dated, but the bigger problem was changing it. Years of customizations were layered on top of an off-the-shelf theme, and everyday updates ran straight into them:
 
-- Product tables were inserted with shortcodes, with their layouts written into code.
-- Some content needed separate desktop and mobile versions.
-- Product data was loaded through custom XML import screens.
+- Product tables were inserted with shortcodes, and their columns were written into code. Changing a table's layout meant calling a developer.
+- Some content existed twice, once for desktop and once for phones, so every change had to be made with both in mind.
+- Product data went in through custom XML import screens.
+- What you saw while editing was often not what visitors saw.
 
-A simple content change could easily turn into a developer task.
+When every change is a chore, changes wait, and the site falls further behind the business.
+
+## The goals
+
+We focused on four things: look, feel, performance, and editability. The first three make a better site today. The last one keeps it that way.
 
 ## Before and after
 
-We gave every page more room to breathe, with a single slim header, no more sidebars, and larger product imagery.
+We gave every page more room to breathe, with a single slim header, no more sidebars of buttons, and larger product imagery.
 
 <div class="grid-figures">
 	{% imageFigure './_src/images/case-studies/flashcut-old-home.jpg', 'Old FlashCut CNC home page', 'Before', '(min-width: 48rem) 22rem, 100vw' %}
@@ -58,10 +63,10 @@ On phones, the difference is even clearer. The plasma page used to open with a c
 	{% imageFigure './_src/images/case-studies/flashcut-new-mobile-plasma.jpg', 'New FlashCut CNC plasma page on a phone', 'After', '15rem' %}
 </div>
 
-## Easier to edit
+## Built to change
 
-We rebuilt the site as a custom WordPress theme around the standard block editor, so what you edit looks like what you publish. For the parts unique to FlashCut, we built custom blocks. To put together a product list, an editor searches for products, adds and reorders them, and sees a live preview, with no code involved. Product tables work from the products themselves, and software features, manuals, downloads, and videos have blocks of their own.
+We replaced the old theme with a custom one built around the standard WordPress block editor, so editing a page looks like the page itself. For the parts unique to FlashCut, we built custom blocks. To put together a product list, an editor searches for products, adds and reorders them, and sees a live preview, with no code involved. Product tables are built from the products themselves, and software features, manuals, downloads, and videos have blocks of their own.
 
 ## The result
 
-FlashCut CNC now has a site that looks as capable as the equipment it sells, and one that is far simpler to keep current.
+FlashCut CNC now has a site that looks as capable as the equipment it sells. Just as important, it's one they can keep improving: new products, new pages, and new ideas can go live quickly, instead of waiting on a workaround.
