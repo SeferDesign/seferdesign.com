@@ -19,7 +19,7 @@ featuredCaption: 'The new flashcutcnc.com home page.'
 
 ## Hard to edit
 
-The old site looked dated, but the bigger problem was trying to edit it. Years of customizations were layered on top of an off-the-shelf theme, and everyday updates ran straight into them. When every change is a chore, changes wait, and the site falls further behind the business. Over time, the information was stale or, worse, innacurate.
+The old site looked dated, but the bigger problem was trying to edit it. Years of customizations were layered on top of an off-the-shelf theme, and everyday updates ran straight into them. When every change is a chore, changes wait, and the site falls further behind the business. Over time, the information was stale or, worse, inaccurate.
 
 ## The goals
 
