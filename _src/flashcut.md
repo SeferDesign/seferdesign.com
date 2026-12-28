@@ -3,7 +3,7 @@ layout: case-study
 title: 'FlashCut CNC'
 seoTitle: "FlashCut CNC: Website Redesign Case Study"
 metaDescription: "How Sefer Design Co. rebuilt a hard-to-edit FlashCut CNC website for a better look, feel, and performance, and for fast changes from here on."
-description: "Their website had become hard to change. We rebuilt it to look better, run better, and be easy to keep improving."
+description: "Their website was entangled in a mess of bandaids and different systems. We rebuilt it to look better, run better, and be easy to keep improving."
 tags:
   - caseStudy
 featuredImage: ./_src/images/case-studies/flashcut-new-home-featured.jpg
@@ -13,24 +13,17 @@ featuredCaption: 'The new flashcutcnc.com home page.'
 
 ## Background
 
-[FlashCut CNC](https://www.flashcutcnc.com/) makes CNC controls and CAD/CAM software for plasma, waterjet, laser, router, mill, and other cutting machines. Their website carries a lot: controllers, software, applications and retrofits, manuals, downloads, a knowledge base, and a quote builder.
+[FlashCut CNC](https://www.flashcutcnc.com/) makes CNC controls and CAD/CAM software for plasma, waterjet, laser, router, mill, and other cutting machines. Their website demonstrates a lot: controllers, software, applications and retrofits, manuals, downloads, a knowledge base, and a quote builder.
 
 {% imageFigure featuredImage, featuredImageAlt, featuredCaption %}
 
 ## Hard to edit
 
-The old site looked dated, but the bigger problem was changing it. Years of customizations were layered on top of an off-the-shelf theme, and everyday updates ran straight into them:
-
-- Product tables were inserted with shortcodes, and their columns were written into code. Changing a table's layout meant calling a developer.
-- Some content existed twice, once for desktop and once for phones, so every change had to be made with both in mind.
-- Product data went in through custom XML import screens.
-- In the editor, a shortcode was just a line of code, not the table visitors would see.
-
-When every change is a chore, changes wait, and the site falls further behind the business.
+The old site looked dated, but the bigger problem was trying to edit it. Years of customizations were layered on top of an off-the-shelf theme, and everyday updates ran straight into them. When every change is a chore, changes wait, and the site falls further behind the business. Over time, the information was stale or, worse, innacurate.
 
 ## The goals
 
-We focused on four things: look, feel, performance, and editability. The first three make a better site today. The last one keeps it that way.
+We focused on three things: look and feel, performance, and editability. The first two make a better site today. The last one keeps it that way.
 
 ## Before and after
 
