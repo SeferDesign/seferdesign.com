@@ -24,7 +24,7 @@ The old site looked dated, but the bigger problem was changing it. Years of cust
 - Product tables were inserted with shortcodes, and their columns were written into code. Changing a table's layout meant calling a developer.
 - Some content existed twice, once for desktop and once for phones, so every change had to be made with both in mind.
 - Product data went in through custom XML import screens.
-- What you saw while editing was often not what visitors saw.
+- In the editor, a shortcode was just a line of code, not the table visitors would see.
 
 When every change is a chore, changes wait, and the site falls further behind the business.
 
