@@ -12,11 +12,13 @@
 	"type": "module",
 	"scripts": {
 		"build": "npx @11ty/eleventy",
+		"lint": "brand literals . --kind web",
 		"start": "npx @11ty/eleventy --serve"
 	},
 	"dependencies": {
 		"@11ty/eleventy": "^3.1.2",
 		"@11ty/eleventy-img": "^6.0.4",
+		"@seferdesign/brand": "^2026.12.28",
 		"dotenv": "^17.3.1",
 		"esbuild": "^0.27.3",
 		"normalize.css": "^8.0.1",
