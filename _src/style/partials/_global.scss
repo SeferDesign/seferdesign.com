@@ -17,17 +17,17 @@
 	--font-family-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica', sans-serif;
 	--site-gap: 1.5rem;
 
-	--color-black-off: #121212;
-	--color-white: #fff;
-	--color-grey: #777;
+	--color-black-off: var(--company-black);
+	--color-white: var(--company-ground);
+	--color-grey: var(--company-grey);
 
 	--color-text: var(--color-black-off);
-	--color-text-muted: #555;
+	--color-text-muted: var(--company-muted);
 	--color-background: var(--color-white);
-	--color-line: #d4d4d4;
-	--color-panel: #f3f3f3;
+	--color-line: var(--company-line);
+	--color-panel: var(--company-panel);
 	--color-inverse: var(--color-black-off);
-	--color-inverse-text: #fff;
+	--color-inverse-text: var(--company-ground);
 	--color-inverse-muted: #a8a8a8;
 
 	@media (prefers-color-scheme: dark) {

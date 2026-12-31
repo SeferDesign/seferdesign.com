@@ -21,9 +21,9 @@
 }
 
 .site .lightbox-trigger:focus-visible {
-	outline: 3px solid #121212;
+	outline: 3px solid var(--company-black);
 	outline-offset: -3px;
-	box-shadow: inset 0 0 0 6px #fff;
+	box-shadow: inset 0 0 0 6px var(--company-ground);
 }
 
 // ---- Viewer -----------------------------------------------------------
@@ -42,7 +42,7 @@ html:has(.lightbox[open]) {
 	padding: 1.5rem;
 	border: 0;
 	background: rgba(0, 0, 0, 0.95);
-	color: #fff;
+	color: var(--company-ground);
 
 	&[open] {
 		display: flex;
@@ -73,7 +73,7 @@ html:has(.lightbox[open]) {
 		figcaption {
 			max-width: 45rem;
 			margin-top: 1rem;
-			color: #d4d4d4;
+			color: var(--company-line);
 			font-size: 0.9375rem;
 			line-height: 1.4;
 			text-align: center;
@@ -94,12 +94,12 @@ html:has(.lightbox[open]) {
 		padding: 0;
 		border: 0;
 		border-radius: 50%;
-		background: #fff;
-		color: #121212;
+		background: var(--company-ground);
+		color: var(--company-black);
 		cursor: pointer;
 
 		&:focus-visible {
-			outline: 3px solid #fff;
+			outline: 3px solid var(--company-ground);
 			outline-offset: 3px;
 		}
 
