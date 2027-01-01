@@ -10,7 +10,7 @@
 	dialog.className = 'lightbox';
 	dialog.innerHTML =
 		'<button type="button" class="lightbox__close" aria-label="Close">' +
-			'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18"></path></svg>' +
+			'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>' +
 		'</button>' +
 		'<figure class="lightbox__figure"><img alt=""><figcaption></figcaption></figure>';
 	document.body.appendChild(dialog);
