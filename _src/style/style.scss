@@ -1,5 +1,5 @@
 @use '../../node_modules/normalize.css/normalize';
-// Sefer Design Co. tokens. The site takes only the company colors (`--company-*`).
+// Sefer Design Co. tokens. The site takes the company colors (`--company-*`) and the scrim.
 @use '../../node_modules/@seferdesign/brand/dist/css/theme';
 @use 'partials/variables';
 @use 'partials/mixins';
