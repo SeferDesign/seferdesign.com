@@ -64,7 +64,7 @@
 		.screenshot {
 			margin: 0;
 			overflow: hidden;
-			background: #000;
+			background: var(--scrim);
 			border-radius: var(--site-radius);
 		}
 

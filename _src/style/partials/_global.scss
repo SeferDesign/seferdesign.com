@@ -28,15 +28,15 @@
 	--color-panel: var(--company-panel);
 	--color-inverse: var(--color-black-off);
 	--color-inverse-text: var(--company-ground);
-	--color-inverse-muted: #a8a8a8;
+	--color-inverse-muted: var(--company-muted-on-dark);
 
 	@media (prefers-color-scheme: dark) {
 		--color-text: var(--color-white);
-		--color-text-muted: #a8a8a8;
+		--color-text-muted: var(--company-muted-on-dark);
 		--color-background: var(--color-black-off);
-		--color-line: #333;
-		--color-panel: #1c1c1c;
-		--color-inverse: #000;
+		--color-line: var(--company-line-on-dark);
+		--color-panel: var(--company-panel-on-dark);
+		--color-inverse: var(--company-inverse);
 	}
 
 	@include mixins.mq('desktop') {
