@@ -32,6 +32,10 @@
 		}
 	}
 
+	&__links {
+		margin-top: 2rem;
+	}
+
 	&__hero {
 
 		@include mixins.inner;

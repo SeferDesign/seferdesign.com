@@ -7,6 +7,9 @@ customPage: true
 	<header class="product__head">
 		<h1>{{ title }}</h1>
 		{% if description %}<p class="product__lead">{{ description }}</p>{% endif %}
+		{% if storeUrl %}
+		<p class="product__links">{% include '_partials/button', href: storeUrl, label: 'Download on the Mac App Store' %}</p>
+		{% endif %}
 	</header>
 
 	{% if heroImage %}
