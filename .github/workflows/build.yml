@@ -7,20 +7,30 @@ on:
   pull_request:
     branches:
       - master
+  # Booking pages come from Cal.com at build time: run by hand or weekly to republish.
+  workflow_dispatch:
+  schedule:
+    - cron: '17 11 * * 1'
 
 permissions:
-  contents: write
+  contents: read
+
+# One run per branch at a time, so an older deploy can't finish after a newer one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     # Pull requests from forks don't get the Cal.com secrets, so they can't build.
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           # Full history, so each page's last-modified date (sitemap, structured data) comes from its own last commit.
           fetch-depth: 0
+          persist-credentials: false
       - name: Use Node.js
         uses: actions/setup-node@v7
         with:
@@ -40,8 +50,27 @@ jobs:
             exit 1
           fi
           npm run build
+      - name: Upload site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: ./_site
+
+  # The only job that can write to the repository; it installs and builds nothing.
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: ./_site
       - name: Deploy
-        if: github.event_name == 'push'
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           publish_dir: ./_site

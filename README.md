@@ -15,3 +15,7 @@ These should be added to `.env` and to the GitHub repository as Secrets:
 npm install
 npm start
 ```
+
+## Deploying
+
+Pushes to `master` deploy. To pick up Cal.com changes, run the "Build Eleventy" workflow by hand; it also runs weekly.

@@ -2,6 +2,7 @@
 layout: product
 title: 'Music Menu Bar'
 noindex: true
+storeUrl: 'https://apps.apple.com/us/app/music-menu-bar/id6444139978'
 description: "Mac users: see what's playing on Spotify or the Music app from your menu bar. Track name, album artwork, time remaining, play/pause, and more."
 heroImage: ./_src/images/products/music-menu-bar/screenshot-1.png
 heroAlt: 'Music Menu Bar showing the current track in the macOS menu bar'
